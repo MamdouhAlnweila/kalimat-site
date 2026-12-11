@@ -1,7 +1,7 @@
 """Builds support.html, privacy.html, terms.html and copyright.html with one shared layout.
 (admin.html is NOT generated here; it is maintained separately.)
 Run: python3 build_site.py   (writes next to this file)"""
-import math, pathlib
+import math, pathlib, re
 
 OUT = pathlib.Path(__file__).parent.parent
 EMAIL = "support@alnweila.com"   # public contact address used on every page
@@ -415,6 +415,13 @@ copyright_en = "<h1>All rights reserved</h1><p class=\"muted\">© 2026 Kalimat</
     card("Website font", 'Readex Pro, Copyright 2019 The Readex Pro Project Authors, licensed under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.'),
 ])
 
+def clean_links(html):
+    """Links use clean addresses (/ , /privacy, /support ...). GitHub Pages serves
+    /privacy from privacy.html, and the old .html addresses keep working."""
+    html = re.sub(r'href="index\.html', 'href="/', html)
+    return re.sub(r'href="(support|privacy|terms|copyright)\.html', r'href="/\1', html)
+
+
 for slug, ta, te, a, e in [
     # index.html is the hand-made landing page now; it is not generated here.
     ("support.html", "الدعم", "Support", support_ar, support_en),
@@ -422,5 +429,5 @@ for slug, ta, te, a, e in [
     ("terms.html", "شروط الاستخدام", "Terms of Use", terms_ar, terms_en),
     ("copyright.html", "جميع الحقوق محفوظة", "All rights reserved", copyright_ar, copyright_en),
 ]:
-    (OUT / slug).write_text(page(slug, ta, te, a, e), encoding="utf-8")
+    (OUT / slug).write_text(clean_links(page(slug, ta, te, a, e)), encoding="utf-8")
 print("ok")
