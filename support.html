@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>الدعم · كلمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EC;--card:#FFFFFF;--ink:#16213E;--soft:#535C7A;--line:#E6DECD;--link:#16213E;--gold:#FFB82E;--chip:#FFE2A6}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1128;--card:#18224A;--ink:#F3EEE3;--soft:#A9B1CC;--line:#2C3868;--link:#FFB82E;--chip:#4A3A12}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+header .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.logo{flex:none;border-radius:13px;box-shadow:0 4px 14px rgba(22,33,62,.18)}
+.word{font-family:"Marhey",-apple-system,sans-serif;font-weight:700;font-size:34px;line-height:1}
+.lang{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px -apple-system,sans-serif;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+main{flex:1;padding:16px 0 40px}
+h1{font-size:30px;line-height:1.3;margin:16px 0 4px}
+.muted{color:var(--soft);font-size:15px;margin:0 0 20px}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(22,33,62,.06)}
+.card h2{font-size:19px;margin:0 0 6px}
+.card p{margin:0}
+.card :is(p,ul)+:is(p,ul){margin-top:8px}
+.card ul{margin:0;padding-inline-start:22px}
+.card li+li{margin-top:6px}
+.card[id]{scroll-margin-top:16px}
+a{color:var(--link);text-underline-offset:3px}
+.cta{display:inline-block;background:var(--gold);color:#16213E;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;margin-top:6px}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(22,33,62,.06)}
+.links a::after{content:"‹";color:var(--soft);font-size:22px}
+[dir=ltr] .links a::after{content:"›"}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
+footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
+footer nav a[aria-current]{color:var(--soft)}
+footer p{margin:0}
+footer a.copy{color:var(--soft);text-decoration:none}
+/* Language: Arabic by default; one language at a time once the script runs */
+.js [lang=en].tx{display:none}
+.js.en [lang=ar].tx{display:none}
+.js.en [lang=en].tx{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img class="logo" src="logo.png" width="56" height="56" alt="شعار كلمات"><span class="word">كلماتٌ</span></a>
+<button class="lang" id="lang" type="button">English</button>
+</div></header>
+<main><div class="wrap">
+<div class="tx" lang="ar" dir="rtl">
+<h1>الدعم</h1><p class="muted">نسعد بمساعدتك.</p><section class="card"><h2>تواصل معنا</h2><p>راسلنا على <a href="mailto:support@alnweila.com">support@alnweila.com</a> وسنرد خلال يومين عمل.</p><p><a class="cta" href="mailto:support@alnweila.com">أرسل رسالة</a></p></section><section class="card"><h2>كيف ألعب؟</h2><p><b>كلمات:</b> اسحب إصبعك على الحروف لتكوين كلمة، أو المس الحروف واحدًا تلو الآخر ثم المس ✓ في المنتصف.</p><p><b>الكلمات المتقاطعة:</b> المس أي مربع لتختاره، والمسه مرة ثانية للتبديل بين أفقي وعمودي، ثم اكتب الحروف.</p></section><section class="card"><h2>كيف أفتح المستويات الأصعب؟</h2><p>أنهِ ٥ مراحل من سهل لفتح متوسط، و١٠ من متوسط لفتح صعب، و٢٠ من صعب لفتح متقدم، و٣٠ من متقدم لفتح خبير.</p></section><section class="card"><h2>هل أحتاج إلى حساب؟</h2><p>لا، ولا يوجد تسجيل دخول أصلًا. عند فتح اللعبة أول مرة تختار اسمًا فقط (أو «لاحقًا»)، ويُنشأ لك حساب مخفي مرتبط بجهازك تلقائيًا لحفظ تقدّمك ومكانك في لوحة المتصدرين.</p></section><section class="card"><h2>كيف أظهر في لوحة المتصدرين؟</h2><p>اختر اسمًا من ٣ إلى ١٦ حرفًا عند فتح اللعبة أول مرة، أو لاحقًا من <b>الإعدادات ← الحساب</b>. لا يظهر للاعبين الآخرين إلا هذا الاسم وعدد المراحل التي أنهيتها.</p><p>يمكن أن يختار لاعبان الاسم نفسه: نضيف إلى كل اسم رقمًا خاصًا من ٤ خانات (مثل #١٢٣٤) لا يراه غيرك، وتجده بجانب اسمك في الإعدادات. اذكره إذا راسلتنا.</p></section><section class="card"><h2>كيف أغيّر اسمي المستعار؟</h2><p>من <b>الإعدادات ← الحساب</b> المس اسمك المستعار واكتب اسمًا جديدًا. تُرفض الأسماء المسيئة، وكذلك ما يشبه بريدًا إلكترونيًا أو رقم هاتف أو رابطًا. ننصحك بألا تستخدم اسمك الحقيقي.</p></section><section class="card"><h2>رأيت اسمًا مستعارًا مسيئًا</h2><p>أرسل لنا الاسم كما يظهر في لوحة المتصدرين على <a href="mailto:support@alnweila.com">support@alnweila.com</a> وسنراجعه ونغيّره أو نحذفه إذا خالف <a href="terms.html">شروط الاستخدام</a>.</p></section><section class="card"><h2>هل يضيع تقدّمي إذا غيّرت جوالي؟</h2><p>لا. على iPhone وiPad يُحفظ تقدّمك تلقائيًا في iCloud، فافتح اللعبة على الجهاز الجديد بنفس حساب Apple وستجد مراحلك وعملاتك كما هي.</p><p>ويبقى معك اسمك ومكانك في لوحة المتصدرين أيضًا: على iPhone وiPad يُحفظ حسابك المخفي في سلسلة مفاتيح iCloud، وعلى Android في النسخة الاحتياطية من Google، فيعود تلقائيًا على الجهاز الجديد دون تسجيل دخول.</p></section><section class="card" id="delete-account"><h2>كيف أحذف حسابي؟</h2><p>من داخل اللعبة: <b>الإعدادات ← الحساب ← حذف الحساب</b>. يحذف ذلك فورًا اسمك المستعار ومكانك في لوحة المتصدرين وتقدّمك وإحصاءات مراحلك المحفوظة على الإنترنت، ثم يحذف الحساب نفسه.</p><p>يبقى تقدّمك على جهازك ما لم تختر أيضًا «مسح كل التقدم». حذف اللعبة من الجهاز وحده لا يحذف حسابك على الإنترنت.</p><p>إذا لم تتمكن من استخدام اللعبة، راسلنا على <a href="mailto:support@alnweila.com">support@alnweila.com</a> واذكر اسمك المستعار والرقم الذي بجانبه (مثل سارة #١٢٣٤)، وسنحذف بياناتك خلال ٣٠ يومًا. انظر أيضًا <a href="privacy.html">سياسة الخصوصية</a>.</p></section><section class="card"><h2>هل اللعبة مجانية؟</h2><p>نعم. كل المراحل مجانية. لا توجد إعلانات بين المراحل ولا لافتات إعلانية.</p><p>إذا نفدت عملاتك عند طلب تلميح، يمكنك اختياريًا مشاهدة إعلان قصير مقابل ٣٠ عملة (حتى ١٠ مرات في اليوم)، أو شراء حزمة عملات. لا يظهر أي إعلان إلا إذا ضغطت أنت لمشاهدته.</p></section><section class="card"><h2>شراء العملات</h2><p>حزم العملات اختيارية، وتتم عملية الدفع بالكامل عبر Apple أو Google Play. تُضاف العملات إلى رصيدك فورًا وتُحفظ مع تقدّمك. العملات المشتراة تُستهلك عند استخدامها، لذلك لا تُستعاد عبر «استعادة المشتريات». إذا لم تصلك عملات دفعت ثمنها، راسلنا على <a href="mailto:support@alnweila.com">support@alnweila.com</a>. ولطلب استرداد المبلغ استخدم صفحة الاسترداد لدى Apple أو Google Play.</p></section><section class="card"><h2>خيارات الخصوصية للإعلانات</h2><p>في أوروبا والمملكة المتحدة وسويسرا تسألك اللعبة أول مرة عن موافقتك على الإعلانات. يمكنك تغيير اختيارك في أي وقت من <b>الإعدادات ← خيارات الخصوصية للإعلانات</b>.</p></section>
+</div>
+<div class="tx" lang="en" dir="ltr">
+<h1>Support</h1><p class="muted">We're happy to help.</p><section class="card"><h2>Contact us</h2><p>Email <a href="mailto:support@alnweila.com">support@alnweila.com</a>. We reply within two working days.</p><p><a class="cta" href="mailto:support@alnweila.com">Send an email</a></p></section><section class="card"><h2>How do I play?</h2><p><b>Letter wheel:</b> swipe across the letters to make a word, or tap them one by one and then tap ✓ in the middle.</p><p><b>Crossword:</b> tap a square to select it, tap it again to switch between across and down, then type the letters.</p></section><section class="card"><h2>How do I unlock harder levels?</h2><p>Finish 5 Easy levels to unlock Medium, 10 Medium for Hard, 20 Hard for Advanced, and 30 Advanced for Expert.</p></section><section class="card"><h2>Do I need an account?</h2><p>No, and there is no sign-in at all. The first time you open the game you just pick a name (or tap “Later”), and a hidden account tied to your device is created automatically to save your progress and your place on the leaderboard.</p></section><section class="card"><h2>How do I join the leaderboard?</h2><p>Pick a name of 3 to 16 characters when you first open the game, or later in <b>Settings → Account</b>. Other players only see that name and how many levels you have finished.</p><p>Two players can use the same name: we add a private 4-digit number to each name (like #1234) that only you can see, next to your name in Settings. Mention it if you email us.</p></section><section class="card"><h2>How do I change my nickname?</h2><p>In <b>Settings → Account</b>, tap your nickname and type a new one. Offensive names are rejected, and so is anything that looks like an email address, phone number or link. We recommend not using your real name.</p></section><section class="card"><h2>I saw an offensive nickname</h2><p>Send us the name as it appears on the leaderboard at <a href="mailto:support@alnweila.com">support@alnweila.com</a>. We will review it and change or remove it if it breaks the <a href="terms.html">Terms of Use</a>.</p></section><section class="card"><h2>Will I lose my progress on a new phone?</h2><p>No. On iPhone and iPad your progress is saved to iCloud automatically: open the game on your new device with the same Apple Account and everything is there.</p><p>Your name and leaderboard place come with you too: the hidden account is kept in iCloud Keychain on iPhone and iPad, and in your Google backup on Android, so it comes back on the new device with no sign-in.</p></section><section class="card" id="delete-account-en"><h2>How do I delete my account?</h2><p>In the game: <b>Settings → Account → Delete account</b>. This immediately deletes your nickname and leaderboard entry, your online progress and level stats, and then the account itself.</p><p>Progress on your device stays unless you also choose “Erase all progress”. Deleting the app alone does not delete your online account.</p><p>If you can't use the game, email <a href="mailto:support@alnweila.com">support@alnweila.com</a> with your nickname and the number next to it (like Sara #1234), and we will delete your data within 30 days. See also the <a href="privacy.html">Privacy Policy</a>.</p></section><section class="card"><h2>Is it free?</h2><p>Yes. Every level is free. There are no ads between levels and no banner ads.</p><p>If you run out of coins when you ask for a hint, you can choose to watch a short ad for 30 coins (up to 10 times a day) or buy a coin pack. An ad only plays when you tap to watch one.</p></section><section class="card"><h2>Buying coins</h2><p>Coin packs are optional, and payment is handled entirely by Apple or Google Play. Coins are added to your balance straight away and saved with your progress. Bought coins are used up when you spend them, so they can't be brought back with “Restore purchases”. If coins you paid for didn't arrive, email <a href="mailto:support@alnweila.com">support@alnweila.com</a>. For a refund, use Apple's or Google Play's refund page.</p></section><section class="card"><h2>Privacy choices for ads</h2><p>In Europe, the UK and Switzerland the game asks for your consent to ads the first time. You can change your choice at any time in <b>Settings → Privacy choices for ads</b>.</p></section>
+</div>
+</div></main>
+<footer><div class="wrap">
+<div class="tx" lang="ar" dir="rtl"><nav><a href="index.html">الرئيسية</a><a href="support.html" aria-current="page">الدعم</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© ٢٠٢٦ كلمات · جميع الحقوق محفوظة</a></p></div>
+<div class="tx" lang="en" dir="ltr"><nav><a href="index.html">Home</a><a href="support.html" aria-current="page">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© 2026 Kalimat · All rights reserved</a></p></div>
+</div></footer>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+var en=/[?&]lang=en|#en/.test(location.href);
+function set(e){d.classList.toggle('en',e);d.setAttribute('dir',e?'ltr':'rtl');d.setAttribute('lang',e?'en':'ar');
+document.getElementById('lang').textContent=e?'العربية':'English';
+document.querySelectorAll('footer nav a, footer a.copy, main a').forEach(function(a){var h=a.getAttribute('href');if(!h||/^(mailto:|https?:|#)/.test(h))return;var p=h.split('#'),b=p[0].split('?')[0],x=p.length>1?'#'+p[1]:'';a.setAttribute('href',(e?b+'?lang=en':b)+x)});}
+document.getElementById('lang').onclick=function(){en=!en;set(en);history.replaceState(null,'',location.pathname+(en?'?lang=en':''));};
+set(en);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>شروط الاستخدام · كلمات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EC;--card:#FFFFFF;--ink:#16213E;--soft:#535C7A;--line:#E6DECD;--link:#16213E;--gold:#FFB82E;--chip:#FFE2A6}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1128;--card:#18224A;--ink:#F3EEE3;--soft:#A9B1CC;--line:#2C3868;--link:#FFB82E;--chip:#4A3A12}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+header .wrap{display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.logo{flex:none;border-radius:13px;box-shadow:0 4px 14px rgba(22,33,62,.18)}
+.word{font-family:"Marhey",-apple-system,sans-serif;font-weight:700;font-size:34px;line-height:1}
+.lang{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px -apple-system,sans-serif;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+main{flex:1;padding:16px 0 40px}
+h1{font-size:30px;line-height:1.3;margin:16px 0 4px}
+.muted{color:var(--soft);font-size:15px;margin:0 0 20px}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(22,33,62,.06)}
+.card h2{font-size:19px;margin:0 0 6px}
+.card p{margin:0}
+.card :is(p,ul)+:is(p,ul){margin-top:8px}
+.card ul{margin:0;padding-inline-start:22px}
+.card li+li{margin-top:6px}
+.card[id]{scroll-margin-top:16px}
+a{color:var(--link);text-underline-offset:3px}
+.cta{display:inline-block;background:var(--gold);color:#16213E;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;margin-top:6px}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(22,33,62,.06)}
+.links a::after{content:"‹";color:var(--soft);font-size:22px}
+[dir=ltr] .links a::after{content:"›"}
+footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:15px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
+footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
+footer nav a[aria-current]{color:var(--soft)}
+footer p{margin:0}
+footer a.copy{color:var(--soft);text-decoration:none}
+/* Language: Arabic by default; one language at a time once the script runs */
+.js [lang=en].tx{display:none}
+.js.en [lang=ar].tx{display:none}
+.js.en [lang=en].tx{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="index.html"><img class="logo" src="logo.png" width="56" height="56" alt="شعار كلمات"><span class="word">كلماتٌ</span></a>
+<button class="lang" id="lang" type="button">English</button>
+</div></header>
+<main><div class="wrap">
+<div class="tx" lang="ar" dir="rtl">
+<h1>شروط الاستخدام</h1><p class="muted">تاريخ السريان: ٢٦ نوفمبر ٢٠٢٦ · آخر تحديث: ١١ ديسمبر ٢٠٢٦</p><section class="card"><h2>مرحبًا بك</h2><p>هذه الشروط تنظّم استخدامك للعبة كلمات التي يطوّرها ممدوح النويلة («نحن»). باستخدامك اللعبة فإنك توافق عليها، فإن لم توافق فيُرجى عدم استخدام اللعبة. وتوضّح <a href="privacy.html">سياسة الخصوصية</a> كيف نتعامل مع بياناتك.</p></section><section class="card"><h2>ترخيص الاستخدام</h2><p>نمنحك ترخيصًا شخصيًا غير حصري وغير قابل للنقل لاستخدام اللعبة على أجهزتك لأغراض غير تجارية. لا يجوز لك نسخ المراحل أو استخراجها أو إعادة نشرها، أو تفكيك اللعبة أو التعديل عليها، أو استخدام برامج آلية أو أي وسيلة غش للتأثير في التقدّم أو لوحة المتصدرين.</p></section><section class="card"><h2>الحساب</h2><p>لا يوجد تسجيل دخول. عند فتح اللعبة يُنشأ لك حساب مخفي مجهول الهوية مرتبط بجهازك تلقائيًا لحفظ تقدّمك، وتختار اسمًا مستعارًا إن أردت. يمكنك حذف حسابك في أي وقت من <b>الإعدادات ← الحساب ← حذف الحساب</b>.</p></section><section class="card"><h2>الأسماء المستعارة ولوحة المتصدرين</h2><p>عند اختيار اسم مستعار يجب ألا يكون:</p><ul><li>مسيئًا أو بذيئًا أو يحضّ على الكراهية؛</li><li>منتحلًا لشخص آخر أو جهة أخرى، أو موحيًا بأنك تمثّلنا؛</li><li>متضمنًا معلومات شخصية مثل اسمك الكامل أو رقم هاتف أو بريد إلكتروني أو رابط أو حساب على وسائل التواصل.</li></ul><p>يحق لنا تغيير أي اسم مستعار أو حذفه، وحذف أي مدخل من لوحة المتصدرين، وإعادة ضبط النتائج التي تبدو غير طبيعية، دون إشعار مسبق، حفاظًا على لعبة آمنة وعادلة للجميع. ويمكنك الإبلاغ عن أي اسم على <a href="mailto:support@alnweila.com">support@alnweila.com</a>.</p></section><section class="card"><h2>العملات داخل اللعبة</h2><p>العملات التي تكسبها في اللعبة لا قيمة نقدية لها، ولا يمكن استبدالها بمال، ولا نقلها إلى شخص آخر أو بيعها. قد تضيع إذا مسحت تقدّمك أو حذفت حسابك، وقد نعدّل طريقة كسبها أو استخدامها.</p></section><section class="card"><h2>المشتريات والإعلانات</h2><p>يمكنك شراء حزم عملات اختيارية. العملات المشتراة ترخيص محدود للاستخدام داخل اللعبة فقط، وتُستهلك عند استخدامها، ولا تُستعاد عبر «استعادة المشتريات»، ولا قيمة نقدية لها خارج اللعبة. وتخضع أي عملية شراء واسترداد لشروط Apple أو Google، ولا نرى أبدًا بيانات الدفع.</p><p>يمكنك أيضًا اختياريًا مشاهدة إعلانات بمكافأة مقابل عملات، بحد أقصى يومي. قد نغيّر عدد العملات أو الحد اليومي أو نوقف الإعلانات. انظر <a href="privacy.html">سياسة الخصوصية</a>.</p></section><section class="card"><h2>نسخة App Store</h2><p>إذا نزّلت اللعبة من App Store فإن <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">اتفاقية ترخيص المستخدم النهائي القياسية من Apple</a> تسري عليك أيضًا. وإذا نزّلتها من Google Play فتسري شروط خدمة Google Play على التنزيل والمشتريات.</p></section><section class="card"><h2>المحتوى والحقوق</h2><p>تصميم اللعبة ومراحلها وتعريفاتها وشعارها من إعداد كلمات، وجميع الحقوق محفوظة. قائمة الكلمات مبنية جزئيًا على FrequencyWords بترخيص CC BY-SA 4.0. التفاصيل في صفحة <a href="copyright.html">الحقوق</a>.</p></section><section class="card"><h2>توفّر اللعبة وإخلاء المسؤولية</h2><p>نبذل جهدنا لتكون اللعبة دقيقة وتعمل جيدًا، لكننا نقدّمها «كما هي». قد تحتوي التعريفات أو المراحل على أخطاء، ونرحّب بإبلاغنا عنها. وقد نغيّر اللعبة أو المراحل أو الميزات عبر الإنترنت أو نوقفها مؤقتًا أو نهائيًا، ولا نضمن أن تعمل دون انقطاع.</p></section><section class="card"><h2>حدود المسؤولية</h2><p>في الحدود التي يسمح بها القانون، لا نتحمّل المسؤولية عن أي أضرار غير مباشرة أو فقدان للبيانات أو التقدّم ينتج عن استخدام اللعبة. ولا يحدّ أي شيء في هذه الشروط من حقوقك التي لا يجوز تقييدها بموجب القانون المعمول به في بلدك.</p></section><section class="card"><h2>الإيقاف</h2><p>يمكنك التوقف عن استخدام اللعبة وحذف حسابك في أي وقت. ويحق لنا تعليق وصولك إلى الميزات عبر الإنترنت أو إنهاؤه إذا خالفت هذه الشروط.</p></section><section class="card"><h2>التغييرات</h2><p>قد نحدّث هذه الشروط من وقت لآخر، وسننشر النسخة الجديدة في هذه الصفحة مع تاريخ التحديث. استمرارك في استخدام اللعبة بعد سريان التغييرات يعني موافقتك عليها.</p></section><section class="card"><h2>تواصل معنا</h2><p>لأي سؤال أو مشكلة راسلنا على <a href="mailto:support@alnweila.com">support@alnweila.com</a>، وسنحاول حلّها وديًا قبل أي إجراء آخر.</p></section>
+</div>
+<div class="tx" lang="en" dir="ltr">
+<h1>Terms of Use</h1><p class="muted">Effective: 26 November 2026 · Last updated: 11 December 2026</p><section class="card"><h2>Welcome</h2><p>These terms cover your use of Kalimat, a game made by Mamdouh Alnweila (“we”). By using the game you agree to them; if you don't agree, please don't use the game. Our <a href="privacy.html">Privacy Policy</a> explains how we handle your data.</p></section><section class="card"><h2>Your licence to play</h2><p>We give you a personal, non-exclusive, non-transferable licence to use the game on your devices for non-commercial purposes. Please don't copy, extract or republish the levels, reverse-engineer or modify the game, or use bots or any other cheat to affect progress or the leaderboard.</p></section><section class="card"><h2>Your account</h2><p>There is no sign-in. When you open the game, a hidden anonymous account tied to your device is created automatically to save your progress, and you may pick a nickname. You can delete your account at any time from <b>Settings → Account → Delete account</b>.</p></section><section class="card"><h2>Nicknames and the leaderboard</h2><p>When you choose a nickname, it must not:</p><ul><li>be offensive, obscene or hateful;</li><li>impersonate another person or organisation, or suggest that you represent us;</li><li>contain personal information such as your full name, a phone number, an email address, a link or a social media handle.</li></ul><p>To keep the game safe and fair for everyone, we may change or remove any nickname, remove any leaderboard entry and reset scores that look suspicious, without notice. You can report a nickname to <a href="mailto:support@alnweila.com">support@alnweila.com</a>.</p></section><section class="card"><h2>In-game coins</h2><p>Coins you earn in the game have no cash value. They cannot be exchanged for money, transferred to anyone else or sold. They may be lost if you erase your progress or delete your account, and we may change how they are earned or used.</p></section><section class="card"><h2>Purchases and ads</h2><p>You can buy optional coin packs. Bought coins are a limited licence to use in the game only; they are used up when spent, can't be restored with “Restore purchases” and have no cash value outside the game. All purchases and refunds are governed by Apple's or Google's terms, and we never see your payment details.</p><p>You can also choose to watch rewarded ads for coins, up to a daily limit. We may change the number of coins, the daily limit or stop offering ads. See the <a href="privacy.html">Privacy Policy</a>.</p></section><section class="card"><h2>App Store copies</h2><p>If you downloaded the game from the App Store, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard Licensed Application End User License Agreement</a> also applies to you. If you downloaded it from Google Play, the Google Play Terms of Service apply to the download and any purchases.</p></section><section class="card"><h2>Content and rights</h2><p>The game design, levels, clues and logo are by Kalimat. All rights reserved. The word list is partly based on FrequencyWords, licensed under CC BY-SA 4.0. Details are on the <a href="copyright.html">copyright page</a>.</p></section><section class="card"><h2>Availability and no warranty</h2><p>We work hard to make the game accurate and reliable, but it is provided “as is”. Clues or levels may contain mistakes, and we welcome reports. We may change, pause or discontinue the game, its levels or its online features, and we can't promise it will always be available without interruption.</p></section><section class="card"><h2>Limitation of liability</h2><p>To the extent the law allows, we are not liable for indirect damages or for loss of data or progress arising from use of the game. Nothing in these terms limits any rights you have that cannot be limited under the law of your country.</p></section><section class="card"><h2>Ending your use</h2><p>You can stop using the game and delete your account at any time. We may suspend or end your access to the online features if you break these terms.</p></section><section class="card"><h2>Changes</h2><p>We may update these terms from time to time and will post the new version on this page with its date. If you keep using the game after the changes take effect, you accept them.</p></section><section class="card"><h2>Contact</h2><p>For any question or problem, email <a href="mailto:support@alnweila.com">support@alnweila.com</a>. We will try to sort it out with you informally first.</p></section>
+</div>
+</div></main>
+<footer><div class="wrap">
+<div class="tx" lang="ar" dir="rtl"><nav><a href="index.html">الرئيسية</a><a href="support.html">الدعم</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html" aria-current="page">شروط الاستخدام</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© ٢٠٢٦ كلمات · جميع الحقوق محفوظة</a></p></div>
+<div class="tx" lang="en" dir="ltr"><nav><a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html" aria-current="page">Terms of Use</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© 2026 Kalimat · All rights reserved</a></p></div>
+</div></footer>
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');
+var en=/[?&]lang=en|#en/.test(location.href);
+function set(e){d.classList.toggle('en',e);d.setAttribute('dir',e?'ltr':'rtl');d.setAttribute('lang',e?'en':'ar');
+document.getElementById('lang').textContent=e?'العربية':'English';
+document.querySelectorAll('footer nav a, footer a.copy, main a').forEach(function(a){var h=a.getAttribute('href');if(!h||/^(mailto:|https?:|#)/.test(h))return;var p=h.split('#'),b=p[0].split('?')[0],x=p.length>1?'#'+p[1]:'';a.setAttribute('href',(e?b+'?lang=en':b)+x)});}
+document.getElementById('lang').onclick=function(){en=!en;set(en);history.replaceState(null,'',location.pathname+(en?'?lang=en':''));};
+set(en);})();
+</script>
+</body>
+</html>
