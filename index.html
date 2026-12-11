@@ -4,80 +4,380 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>الرئيسية · كلمات</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marhey:wght@700&display=swap" rel="stylesheet">
+<title>كلماتٌ · العب وتعلّم العربية</title>
+<meta name="description" content="كلماتٌ: لعبة كلمات متقاطعة وعجلة حروف بالعربية لكل العائلة. ٢٠٠٠ مرحلة تزداد صعوبة، وتحدٍّ جديد كل يوم، وكل كلمة تتعلّم معناها. مجانية على iPhone وiPad.">
+<meta name="apple-itunes-app" content="app-id=6830382148">
+<meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1128" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kalimat.alnweila.com/">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kalimat.alnweila.com/">
+<meta property="og:title" content="كلماتٌ · العب وتعلّم العربية">
+<meta property="og:description" content="كلمات متقاطعة وعجلة حروف بالعربية لكل العائلة. ٢٠٠٠ مرحلة وتحدٍّ جديد كل يوم.">
+<meta property="og:image" content="https://kalimat.alnweila.com/assets/og.jpg">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/marhey.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/readexpro.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"كلماتٌ Kalimat","operatingSystem":"iOS, iPadOS","applicationCategory":"GameApplication","inLanguage":"ar","url":"https://kalimat.alnweila.com/","downloadUrl":"https://apps.apple.com/app/id6830382148","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <style>
-:root{--bg:#FBF6EC;--card:#FFFFFF;--ink:#16213E;--soft:#535C7A;--line:#E6DECD;--link:#16213E;--gold:#FFB82E;--chip:#FFE2A6}
-@media (prefers-color-scheme:dark){:root{--bg:#0B1128;--card:#18224A;--ink:#F3EEE3;--soft:#A9B1CC;--line:#2C3868;--link:#FFB82E;--chip:#4A3A12}}
+@font-face{font-family:"Marhey";src:url(assets/fonts/marhey.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Readex Pro";src:url(assets/fonts/readexpro.woff2) format("woff2");font-weight:160 700;font-display:swap}
+:root{
+  --bg:#FBF6EC;--bg2:#F4ECDB;--card:#FFFFFF;--ink:#16213E;--soft:#535C7A;--line:#E6DECD;
+  --navy:#16213E;--cream:#FFF6E5;--gold:#FFB82E;--goldDeep:#D99412;--goldSoft:#FFE2A6;--frame:#16213E;
+  --easy:#3E9A5B;--med:#1E7F6E;--hard:#D98A1F;--adv:#C9563C;--exp:#6B4BA3;
+  --shadow:0 24px 60px -24px rgba(22,33,62,.35);
+  --r:28px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B1128;--bg2:#101839;--card:#18224A;--ink:#F3EEE3;--soft:#A9B1CC;--line:#2C3868;--frame:#02040C;--goldSoft:#4A3A12;
+  --easy:#5CC27C;--med:#3BB39B;--hard:#F2B652;--adv:#F07A62;--exp:#A88BE0;
+  --shadow:0 24px 60px -24px rgba(0,0,0,.7);
+}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 -apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
-header{padding:28px 0 8px}
-header .wrap{display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
-.logo{flex:none;border-radius:13px;box-shadow:0 4px 14px rgba(22,33,62,.18)}
-.word{font-family:"Marhey",-apple-system,sans-serif;font-weight:700;font-size:34px;line-height:1}
-.lang{margin-inline-start:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px -apple-system,sans-serif;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
-main{flex:1;padding:16px 0 40px}
-h1{font-size:30px;line-height:1.3;margin:16px 0 4px}
-.muted{color:var(--soft);font-size:15px;margin:0 0 20px}
-.card{background:var(--card);border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 2px 10px rgba(22,33,62,.06)}
-.card h2{font-size:19px;margin:0 0 6px}
-.card p{margin:0}
-.card :is(p,ul)+:is(p,ul){margin-top:8px}
-.card ul{margin:0;padding-inline-start:22px}
-.card li+li{margin-top:6px}
-.card[id]{scroll-margin-top:16px}
-a{color:var(--link);text-underline-offset:3px}
-.cta{display:inline-block;background:var(--gold);color:#16213E;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 20px;margin-top:6px}
-.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(22,33,62,.06)}
-.links a::after{content:"‹";color:var(--soft);font-size:22px}
-[dir=ltr] .links a::after{content:"›"}
-footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:15px}
-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
-footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
-footer nav a[aria-current]{color:var(--soft)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.75 "Readex Pro",-apple-system,"SF Arabic","Segoe UI",Tahoma,sans-serif}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--navy);color:var(--cream);padding:10px 16px;border-radius:12px;z-index:10;text-decoration:none}
+.skip:focus{top:12px}
+
+/* Language: Arabic by default; English shown once the script switches */
+.en-t{display:none}
+.en .en-t{display:revert}
+.en .ar-t{display:none}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{border-radius:11px;box-shadow:0 4px 14px rgba(22,33,62,.18)}
+.word{font-family:"Marhey",sans-serif;font-weight:700;font-size:30px;line-height:1}
+.top nav{display:flex;gap:4px;margin-inline-start:auto}
+.top nav a{text-decoration:none;font-weight:500;font-size:16px;color:var(--soft);padding:8px 12px;border-radius:999px}
+.top nav a:hover{color:var(--ink);background:var(--card)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px "Readex Pro",-apple-system,sans-serif;border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.get{background:var(--navy);color:var(--cream);text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;padding:10px 20px;min-height:42px;display:inline-flex;align-items:center}
+@media (prefers-color-scheme:dark){.get{background:var(--gold);color:var(--navy)}}
+@media (max-width:820px){.top nav{display:none}.lang{margin-inline-start:auto}}
+@media (max-width:420px){.get{display:none}}
+@media (max-width:480px){.badge img{height:48px}.badges{gap:12px}.hero .badges{flex-wrap:nowrap}}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 40px}
+.hero::before{content:"";position:absolute;inset:auto -20% -55% -20%;height:90%;background:radial-gradient(closest-side,color-mix(in srgb,var(--gold) 22%,transparent),transparent);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--goldSoft);color:var(--ink);font-weight:600;font-size:15px;border-radius:999px;padding:6px 14px;margin:0 0 18px}
+h1,h2,h3{margin:0;font-weight:700}
+h1{font-family:"Marhey",sans-serif;font-size:clamp(46px,7vw,84px);line-height:1.15;letter-spacing:0}
+.en h1{font-size:clamp(42px,6vw,72px);line-height:1.05}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--soft);margin:20px 0 30px;max-width:34em}
+.badges{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-start}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.badge img{height:56px;width:auto}
+.badge.soon{cursor:default}
+.badge.soon img{filter:grayscale(1);opacity:.55}
+.soon-tag{font-size:13px;font-weight:600;color:var(--soft);line-height:1}
+.note{font-size:15px;color:var(--soft);margin:18px 0 0}
+
+/* Phones */
+.phone{position:relative;background:var(--frame);border-radius:46px;padding:9px;box-shadow:var(--shadow);aspect-ratio:1320/2868;width:100%}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:38px}
+.phone::after{content:"";position:absolute;top:18px;left:50%;width:30%;height:22px;margin-left:-15%;background:var(--frame);border-radius:999px}
+.stage{position:relative;height:min(640px,62vw);min-height:520px}
+.stage .phone{position:absolute;width:clamp(180px,20vw,250px)}
+.stage .p1{left:50%;top:4%;transform:translateX(-50%);z-index:2;width:clamp(210px,23vw,280px)}
+.stage .p2{left:2%;top:16%;transform:rotate(-7deg)}
+.stage .p3{right:2%;top:16%;transform:rotate(7deg)}
+.tile{position:absolute;z-index:3;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-family:"Marhey",sans-serif;font-weight:700;font-size:30px;box-shadow:0 10px 24px -10px rgba(22,33,62,.5);animation:bob 6s ease-in-out infinite}
+.tile.g{background:var(--gold);color:var(--navy)}
+.tile.n{background:var(--navy);color:var(--cream)}
+@media (prefers-color-scheme:dark){.tile.n{background:var(--cream);color:var(--navy)}}
+.t1{top:2%;left:12%;transform:rotate(-10deg)}
+.t2{top:0;right:14%;transform:rotate(8deg);animation-delay:-2s}
+.t3{bottom:10%;left:-1%;transform:rotate(9deg);animation-delay:-4s}
+.t4{bottom:4%;right:4%;transform:rotate(-8deg);animation-delay:-1s}
+@keyframes bob{50%{translate:0 -10px}}
+@media (max-width:900px){
+  .hero{padding-top:28px}
+  .hero .wrap{grid-template-columns:1fr;gap:12px;text-align:center}
+  .hero .lede{margin-inline:auto}
+  .badges{justify-content:center}
+  .stage{height:auto;min-height:0;aspect-ratio:1/1.02;max-width:560px;margin:0 auto;width:100%}
+  .stage .p1{width:44%}
+  .stage .phone{width:36%}
+  .tile{width:46px;height:46px;font-size:24px;border-radius:13px}
+}
+
+/* Sections */
+section{scroll-margin-top:80px}
+.sec{padding:88px 0}
+.sec.alt{background:var(--bg2)}
+.head{max-width:720px;margin:0 auto 48px;text-align:center}
+.head h2{font-family:"Marhey",sans-serif;font-size:clamp(34px,4.6vw,52px);line-height:1.25}
+.en .head h2{line-height:1.1}
+.head p{color:var(--soft);font-size:19px;margin:14px 0 0}
+
+/* Two modes */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mode{background:var(--card);border-radius:36px;padding:40px 36px 0;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;border:1px solid var(--line)}
+.mode h3{font-size:28px}
+.mode p{color:var(--soft);margin:10px 0 28px;max-width:26em}
+.mode .phone{width:min(300px,76%);border-radius:46px 46px 0 0;padding-bottom:0;aspect-ratio:1320/2000;box-shadow:none}
+.mode .phone img{border-radius:38px 38px 0 0;object-position:top}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-radius:999px;padding:5px 12px;margin-bottom:14px;background:var(--goldSoft)}
+@media (max-width:760px){.modes{grid-template-columns:1fr}.mode{padding:32px 22px 0}.mode .phone{width:min(260px,66%)}}
+
+/* Feature rows */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.row+.row{margin-top:96px}
+.row .shot{display:flex;justify-content:center}
+.row .shot .phone{width:min(300px,70%)}
+.row.flip .shot{order:2}
+.row h3{font-family:"Marhey",sans-serif;font-size:clamp(30px,3.6vw,42px);line-height:1.3}
+.en .row h3{line-height:1.15}
+.row p{color:var(--soft);font-size:19px;margin:14px 0 0;max-width:30em}
+.tiers{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.tiers li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 16px}
+.tiers li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.tiers .bar{display:flex;gap:3px;margin-inline-start:2px}
+.tiers .bar i{width:4px;height:14px;border-radius:2px;background:var(--line)}
+.tiers .bar i.on{background:var(--c)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.words span{background:var(--gold);color:var(--navy);font-weight:600;border-radius:12px;padding:6px 14px;font-size:17px}
+@media (max-width:820px){.row{grid-template-columns:1fr;gap:32px;text-align:center}.row.flip .shot{order:0}.row p{margin-inline:auto}.tiers,.words{justify-content:center}.row+.row{margin-top:72px}.row .shot .phone{width:min(260px,58%)}.sec{padding:64px 0}}
+
+/* Small features */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.f .ic{width:48px;height:48px;border-radius:14px;background:var(--goldSoft);display:grid;place-items:center;margin-bottom:16px}
+.f .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px}
+.f p{color:var(--soft);font-size:16px;margin:6px 0 0;line-height:1.65}
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* Download band */
+.band{padding:24px 0 96px}
+.cta{position:relative;overflow:hidden;background:var(--navy);color:var(--cream);border-radius:40px;padding:64px 32px;text-align:center}
+@media (prefers-color-scheme:dark){.cta{background:#18224A;border:1px solid var(--line)}}
+.cta h2{font-family:"Marhey",sans-serif;font-size:clamp(34px,5vw,56px);line-height:1.25}
+.cta p{color:#C9CEE0;margin:12px auto 30px;max-width:30em;font-size:19px}
+.cta .badges{justify-content:center}
+.cta .soon-tag{color:#C9CEE0}
+.cta .badge.soon img{opacity:.6}
+.cta .icon{width:88px;height:88px;border-radius:22px;margin:0 auto 22px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cta .tile{opacity:.95}
+.cta .t1{top:14%;left:6%}.cta .t2{top:12%;right:7%}.cta .t3{bottom:14%;left:10%}.cta .t4{bottom:16%;right:9%}
+@media (max-width:700px){.cta .tile{display:none}.cta{padding:48px 22px;border-radius:30px}}
+
+/* Footer */
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer nav a{color:var(--ink);text-decoration:none;font-weight:500}
+footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
 footer p{margin:0}
-footer a.copy{color:var(--soft);text-decoration:none}
-/* Language: Arabic by default; one language at a time once the script runs */
-.js [lang=en].tx{display:none}
-.js.en [lang=ar].tx{display:none}
-.js.en [lang=en].tx{display:block}
+footer .copy{color:var(--soft);text-decoration:none}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="index.html"><img class="logo" src="logo.png" width="56" height="56" alt="شعار كلمات"><span class="word">كلماتٌ</span></a>
-<button class="lang" id="lang" type="button">English</button>
-</div></header>
-<main><div class="wrap">
-<div class="tx" lang="ar" dir="rtl">
-<h1>العب وتعلّم العربية</h1>
-<p class="muted">كلمات متقاطعة وعجلة حروف، بآلاف المراحل وتحدٍّ جديد كل يوم.</p>
-<ul class="links"><li><a href="support.html">الدعم والمساعدة</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">شروط الاستخدام</a></li></ul>
-</div>
-<div class="tx" lang="en" dir="ltr">
-<h1>Play and learn Arabic</h1>
-<p class="muted">Arabic crosswords and a letter wheel, with thousands of levels and a new puzzle every day.</p>
-<ul class="links"><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul>
-</div>
-</div></main>
-<footer><div class="wrap">
-<div class="tx" lang="ar" dir="rtl"><nav><a href="index.html" aria-current="page">الرئيسية</a><a href="support.html">الدعم</a><a href="privacy.html">سياسة الخصوصية</a><a href="terms.html">شروط الاستخدام</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© ٢٠٢٦ كلمات · جميع الحقوق محفوظة</a></p></div>
-<div class="tx" lang="en" dir="ltr"><nav><a href="index.html" aria-current="page">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="mailto:support@alnweila.com">support@alnweila.com</a></nav><p><a class="copy" href="copyright.html">© 2026 Kalimat · All rights reserved</a></p></div>
-</div></footer>
+<a class="skip" href="#main"><span class="ar-t">تخطَّ إلى المحتوى</span><span class="en-t">Skip to content</span></a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="logo.png" width="44" height="44" alt=""><span class="word">كلماتٌ</span><span class="en-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Kalimat</span></a>
+    <nav aria-label="الأقسام">
+      <a href="#modes"><span class="ar-t">طريقتان للعب</span><span class="en-t">How to play</span></a>
+      <a href="#features"><span class="ar-t">المميزات</span><span class="en-t">Features</span></a>
+      <a href="support.html"><span class="ar-t">الدعم</span><span class="en-t">Support</span></a>
+    </nav>
+    <button class="lang" id="lang" type="button" lang="en">English</button>
+    <a class="get" href="#download"><span class="ar-t">حمّل اللعبة</span><span class="en-t">Get the app</span></a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="ar-t">لعبة كلمات عربية لكل العائلة</span><span class="en-t">An Arabic word game for the whole family</span></p>
+      <h1 id="h-hero"><span class="ar-t">العب وتعلّم العربية</span><span class="en-t">Play and learn Arabic</span></h1>
+      <p class="lede"><span class="ar-t">اسحب الحروف لتكوّن الكلمات، وحلّ المتقاطعات، وتعلّم معنى كل كلمة. ٢٠٠٠ مرحلة تزداد صعوبة كلما تقدّمت، وتحدٍّ جديد كل يوم.</span><span class="en-t">Swipe letters to make words, solve crosswords and learn what every word means. 2,000 levels that get harder as you go, and a new challenge every day.</span></p>
+      <div class="badges">
+        <a class="badge" href="https://apps.apple.com/app/id6830382148" rel="noopener">
+          <img class="ar-t" src="assets/badges/appstore-black-ar.svg" width="168" height="56" alt="حمّله من App Store">
+          <img class="en-t" src="assets/badges/appstore-black-en.svg" width="168" height="56" alt="Download on the App Store">
+        </a>
+        <span class="badge soon" role="img" aria-label="قريباً على Google Play">
+          <img class="ar-t" src="assets/badges/googleplay-ar.svg" width="189" height="56" alt="">
+          <img class="en-t" src="assets/badges/googleplay-en.svg" width="189" height="56" alt="">
+          <span class="soon-tag"><span class="ar-t">قريباً على أندرويد</span><span class="en-t">Coming soon to Android</span></span>
+        </span>
+      </div>
+      <p class="note"><span class="ar-t">مجانية على iPhone وiPad.</span><span class="en-t">Free on iPhone and iPad.</span></p>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p2"><img src="assets/shots/1_home-390.webp" srcset="assets/shots/1_home-390.webp 390w, assets/shots/1_home-660.webp 660w" sizes="250px" alt="" width="390" height="847"></div>
+      <div class="phone p3"><img src="assets/shots/2_wheel-390.webp" srcset="assets/shots/2_wheel-390.webp 390w, assets/shots/2_wheel-660.webp 660w" sizes="250px" alt="" width="390" height="847"></div>
+      <div class="phone p1"><img src="assets/shots/3_crossword-660.webp" alt="" width="660" height="1434" fetchpriority="high"></div>
+      <span class="tile g t1">ك</span><span class="tile n t2">ل</span><span class="tile n t3">م</span><span class="tile g t4">ت</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="modes" aria-labelledby="h-modes">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-modes"><span class="ar-t">طريقتان للعب</span><span class="en-t">Two ways to play</span></h2>
+      <p><span class="ar-t">ابدأ بعجلة الحروف إذا أردت شيئاً خفيفاً، أو انتقل إلى المتقاطعة إذا أردت تحدّياً.</span><span class="en-t">Start with the letter wheel for something light, or switch to the crossword for a real challenge.</span></p>
+    </div>
+    <div class="modes">
+      <article class="mode">
+        <span class="chip"><span class="ar-t">١٠٠٠ مرحلة</span><span class="en-t">1,000 levels</span></span>
+        <h3><span class="ar-t">عجلة الحروف</span><span class="en-t">Letter wheel</span></h3>
+        <p><span class="ar-t">اسحب إصبعك على الحروف لتكوّن الكلمات وتملأ الشبكة. سهلة للصغار وممتعة للكبار.</span><span class="en-t">Swipe across the wheel to spell words and fill the grid. Easy for kids, fun for grown-ups.</span></p>
+        <div class="phone"><img src="assets/shots/2_wheel-660.webp" alt="شاشة عجلة الحروف في كلمات" width="660" height="1434" loading="lazy"></div>
+      </article>
+      <article class="mode">
+        <span class="chip"><span class="ar-t">١٠٠٠ مرحلة</span><span class="en-t">1,000 levels</span></span>
+        <h3><span class="ar-t">الكلمات المتقاطعة</span><span class="en-t">Crossword</span></h3>
+        <p><span class="ar-t">متقاطعة على طريقة الجرائد، مع سؤال لكل كلمة. في المستويات الأعلى تصبح الأسئلة أذكى ولوحة المفاتيح كاملة.</span><span class="en-t">A newspaper-style crossword with a clue for every word. Higher tiers bring trickier clues and the full keyboard.</span></p>
+        <div class="phone"><img src="assets/shots/3_crossword-660.webp" alt="شاشة الكلمات المتقاطعة في كلمات" width="660" height="1434" loading="lazy"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" aria-labelledby="h-learn">
+  <div class="wrap">
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="assets/shots/5_complete-660.webp" alt="شاشة إنهاء المرحلة في كلمات" width="660" height="1434" loading="lazy"></div></div>
+      <div>
+        <h3 id="h-learn"><span class="ar-t">تعلّم وأنت تلعب</span><span class="en-t">Learn while you play</span></h3>
+        <p><span class="ar-t">كل كلمة معها سؤال يشرح معناها، فتخرج من كل مرحلة بكلمات جديدة. مناسبة لمن يتعلّم العربية، ولمن يريد أن يقوّي مفرداته.</span><span class="en-t">Every word comes with a clue that explains its meaning, so each level leaves you with new words. Great for Arabic learners and for anyone who wants a richer vocabulary.</span></p>
+        <div class="words" aria-hidden="true"><span>عناد</span><span>عاد</span><span>دعا</span><span>أعدّ</span><span>دنا</span></div>
+      </div>
+    </div>
+    <div class="row flip">
+      <div class="shot"><div class="phone"><img src="assets/shots/4_map-660.webp" alt="خريطة المراحل والمستويات في كلمات" width="660" height="1434" loading="lazy"></div></div>
+      <div>
+        <h3><span class="ar-t">٢٠٠٠ مرحلة، كل واحدة أصعب قليلاً</span><span class="en-t">2,000 levels, each a little harder</span></h3>
+        <p><span class="ar-t">خمسة مستويات من السهل إلى الخبير، و٢٠٠ مرحلة في كل مستوى لكل طريقة لعب. تبدأ بكلمات قصيرة مألوفة، وتنتهي بكلمات طويلة وأسئلة تحتاج تفكيراً.</span><span class="en-t">Five tiers from Easy to Expert, with 200 levels in each tier for each mode. You start with short, familiar words and work up to long words and clues that make you think.</span></p>
+        <ul class="tiers">
+          <li style="--c:var(--easy)"><span class="ar-t">سهل</span><span class="en-t">Easy</span><span class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></span></li>
+          <li style="--c:var(--med)"><span class="ar-t">متوسط</span><span class="en-t">Medium</span><span class="bar"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></li>
+          <li style="--c:var(--hard)"><span class="ar-t">صعب</span><span class="en-t">Hard</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+          <li style="--c:var(--adv)"><span class="ar-t">متقدّم</span><span class="en-t">Advanced</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li style="--c:var(--exp)"><span class="ar-t">خبير</span><span class="en-t">Expert</span><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="shot"><div class="phone"><img src="assets/shots/1_home-660.webp" alt="الشاشة الرئيسية في كلمات مع تحدي اليوم" width="660" height="1434" loading="lazy"></div></div>
+      <div>
+        <h3><span class="ar-t">تحدٍّ جديد كل يوم</span><span class="en-t">A new challenge every day</span></h3>
+        <p><span class="ar-t">متقاطعة يومية جديدة بانتظارك، وعملات إضافية عند حلّها. عادة صغيرة لطيفة مع قهوة الصباح.</span><span class="en-t">A fresh daily crossword is waiting for you, with bonus coins when you solve it. A small, happy habit for your morning coffee.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="features" aria-labelledby="h-feat">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="h-feat"><span class="ar-t">صُمّمت بعناية للعربية</span><span class="en-t">Made with care for Arabic</span></h2>
+      <p><span class="ar-t">من اليمين إلى اليسار في كل شاشة، بأرقام عربية، وبتصميم هادئ يريح العين.</span><span class="en-t">Right to left on every screen, with Arabic numerals and a calm design that's easy on the eyes.</span></p>
+    </div>
+    <div class="grid">
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.6 1.4-4.6 3-4.6s4 1.4 4 4.6"/></svg></div>
+        <h3><span class="ar-t">للعائلة كلها</span><span class="en-t">For the whole family</span></h3>
+        <p><span class="ar-t">من عمر ٥ سنوات إلى ٨٠، كلٌّ يختار المستوى الذي يناسبه.</span><span class="en-t">From age 5 to 80, everyone picks the tier that suits them.</span></p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <h3><span class="ar-t">فاتح أو داكن</span><span class="en-t">Light or dark</span></h3>
+        <p><span class="ar-t">العب في النهار أو قبل النوم بالوضع الذي يريحك.</span><span class="en-t">Play by day or before bed in whichever mode is easier on you.</span></p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></div>
+        <h3><span class="ar-t">تلميح عند الحاجة</span><span class="en-t">Hints when you need them</span></h3>
+        <p><span class="ar-t">اكشف حرفاً أو كلمة بعملاتك، ولا تعلق في مرحلة أبداً.</span><span class="en-t">Reveal a letter or a word with your coins, so you never get stuck.</span></p>
+      </div>
+      <div class="f">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg></div>
+        <h3><span class="ar-t">iPhone وiPad</span><span class="en-t">iPhone and iPad</span></h3>
+        <p><span class="ar-t">مصمّمة لكل شاشة، والحساب اختياري، فابدأ اللعب فوراً.</span><span class="en-t">Built for every screen. An account is optional, so you can start playing right away.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="download" aria-labelledby="h-dl">
+  <div class="wrap">
+    <div class="cta">
+      <span class="tile g t1" aria-hidden="true">ك</span><span class="tile g t2" aria-hidden="true">ل</span><span class="tile g t3" aria-hidden="true">م</span><span class="tile g t4" aria-hidden="true">ت</span>
+      <img class="icon" src="assets/apple-touch-icon.png" width="88" height="88" alt="">
+      <h2 id="h-dl"><span class="ar-t">جاهز لأول كلمة؟</span><span class="en-t">Ready for your first word?</span></h2>
+      <p><span class="ar-t">حمّل كلماتٌ مجاناً وابدأ من المرحلة الأولى اليوم.</span><span class="en-t">Download Kalimat for free and start your first level today.</span></p>
+      <div class="badges">
+        <a class="badge" href="https://apps.apple.com/app/id6830382148" rel="noopener">
+          <img class="ar-t" src="assets/badges/appstore-black-ar.svg" width="168" height="56" alt="حمّله من App Store">
+          <img class="en-t" src="assets/badges/appstore-black-en.svg" width="168" height="56" alt="Download on the App Store">
+        </a>
+        <span class="badge soon" role="img" aria-label="قريباً على Google Play">
+          <img class="ar-t" src="assets/badges/googleplay-ar.svg" width="189" height="56" alt="">
+          <img class="en-t" src="assets/badges/googleplay-en.svg" width="189" height="56" alt="">
+          <span class="soon-tag"><span class="ar-t">قريباً على أندرويد</span><span class="en-t">Coming soon to Android</span></span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="روابط">
+      <a href="support.html"><span class="ar-t">الدعم</span><span class="en-t">Support</span></a>
+      <a href="privacy.html"><span class="ar-t">سياسة الخصوصية</span><span class="en-t">Privacy Policy</span></a>
+      <a href="terms.html"><span class="ar-t">شروط الاستخدام</span><span class="en-t">Terms of Use</span></a>
+      <a href="mailto:support@alnweila.com">support@alnweila.com</a>
+    </nav>
+    <p><a class="copy" href="copyright.html"><span class="ar-t">© ٢٠٢٦ كلمات · جميع الحقوق محفوظة</span><span class="en-t">© 2026 Kalimat · All rights reserved</span></a></p>
+  </div>
+</footer>
+
 <script>
-(function(){var d=document.documentElement;d.classList.add('js');
-var en=/[?&]lang=en|#en/.test(location.href);
-function set(e){d.classList.toggle('en',e);d.setAttribute('dir',e?'ltr':'rtl');d.setAttribute('lang',e?'en':'ar');
-document.getElementById('lang').textContent=e?'العربية':'English';
-document.querySelectorAll('footer nav a, footer a.copy, main a').forEach(function(a){var h=a.getAttribute('href');if(!h||/^(mailto:|https?:|#)/.test(h))return;var p=h.split('#'),b=p[0].split('?')[0],x=p.length>1?'#'+p[1]:'';a.setAttribute('href',(e?b+'?lang=en':b)+x)});}
-document.getElementById('lang').onclick=function(){en=!en;set(en);history.replaceState(null,'',location.pathname+(en?'?lang=en':''));};
-set(en);})();
+(function(){
+var d=document.documentElement,en=/[?&]lang=en|#en$/.test(location.href),btn=document.getElementById('lang');
+var EN={title:'Kalimat · Play and learn Arabic',sec:'Sections',links:'Links',soon:'Coming soon on Google Play'};
+var AR={title:document.title,sec:'الأقسام',links:'روابط',soon:'قريباً على Google Play'};
+function set(e){
+  var t=e?EN:AR;
+  d.classList.toggle('en',e);d.dir=e?'ltr':'rtl';d.lang=e?'en':'ar';
+  btn.textContent=e?'العربية':'English';btn.lang=e?'ar':'en';
+  document.title=t.title;
+  document.querySelector('.top nav').setAttribute('aria-label',t.sec);
+  document.querySelector('footer nav').setAttribute('aria-label',t.links);
+  document.querySelectorAll('.badge.soon').forEach(function(b){b.setAttribute('aria-label',t.soon)});
+  document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^(mailto:|https?:|#)/.test(h))return;var p=h.split('#'),b=p[0].split('?')[0],x=p.length>1?'#'+p[1]:'';a.setAttribute('href',(e?b+'?lang=en':b)+x)});
+}
+btn.onclick=function(){en=!en;set(en);history.replaceState(null,'',location.pathname+(en?'?lang=en':'')+location.hash.replace(/^#en$/,''));};
+set(en);
+var top=document.getElementById('top');
+function sc(){top.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
+})();
 </script>
 </body>
 </html>

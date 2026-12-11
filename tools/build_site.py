@@ -1,4 +1,4 @@
-"""Builds index.html, support.html, privacy.html, terms.html and copyright.html with one shared layout.
+"""Builds support.html, privacy.html, terms.html and copyright.html with one shared layout.
 (admin.html is NOT generated here; it is maintained separately.)
 Run: python3 build_site.py   (writes next to this file)"""
 import math, pathlib
@@ -406,15 +406,17 @@ copyright_ar = "<h1>جميع الحقوق محفوظة</h1><p class=\"muted\">©
     card("الحقوق", "تصميم لعبة كلمات ومراحلها وتعريفاتها من إعداد كلمات، وجميع الحقوق محفوظة. انظر أيضًا <a href=\"terms.html\">شروط الاستخدام</a>."),
     card("قائمة الكلمات", 'مبنية جزئيًا على FrequencyWords من Hermit Dave، بترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>، مع تعريفات أصلية.'),
     card("خط العنوان", 'Marhey، حقوق النشر 2022 The Marhey Project Authors، بترخيص <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.'),
+    card("خط الموقع", 'Readex Pro، حقوق النشر 2019 The Readex Pro Project Authors، بترخيص <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.'),
 ])
 copyright_en = "<h1>All rights reserved</h1><p class=\"muted\">© 2026 Kalimat</p>" + "".join([
     card("Rights", "The Kalimat game design, levels and clues are by Kalimat. All rights reserved. See also the <a href=\"terms.html\">Terms of Use</a>."),
     card("Word list", 'Partly based on FrequencyWords by Hermit Dave, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with original definitions.'),
     card("Title font", 'Marhey, Copyright 2022 The Marhey Project Authors, licensed under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.'),
+    card("Website font", 'Readex Pro, Copyright 2019 The Readex Pro Project Authors, licensed under the <a href="https://openfontlicense.org">SIL Open Font License 1.1</a>.'),
 ])
 
 for slug, ta, te, a, e in [
-    ("index.html", "الرئيسية", "Home", index_ar, index_en),
+    # index.html is the hand-made landing page now; it is not generated here.
     ("support.html", "الدعم", "Support", support_ar, support_en),
     ("privacy.html", "سياسة الخصوصية", "Privacy Policy", privacy_ar, privacy_en),
     ("terms.html", "شروط الاستخدام", "Terms of Use", terms_ar, terms_en),
