@@ -5,6 +5,7 @@ import math, pathlib, re
 
 OUT = pathlib.Path(__file__).parent.parent
 EMAIL = "support@alnweila.com"   # public contact address used on every page
+SUPPORT_API = "https://admin.alnweila.com/api/support"   # the support form sends messages here (Mamdouh's admin panel)
 
 # ---------- Logo (same geometry as KalimatLogo in Theme.swift) ----------
 LOGO_URI = 'logo.png'
@@ -62,6 +63,17 @@ a{color:var(--link);text-underline-offset:3px}
 .links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(22,33,62,.06)}
 .links a::after{content:"‹";color:var(--soft);font-size:22px}
 [dir=ltr] .links a::after{content:"›"}
+.sf label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.sf input,.sf textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+.sf textarea{min-height:130px;resize:vertical}
+.sf input:focus,.sf textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.sf button{border:0;cursor:pointer;font:700 16px -apple-system,sans-serif;margin-top:14px;min-height:46px}
+.sf button:disabled{opacity:.6;cursor:default}
+.sf .hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
+.sf{position:relative}
+.sf .st{margin-top:10px;font-size:15px}.sf .st.bad{color:#C0392B}
+.sf .note{color:var(--soft);font-size:14px;margin-top:8px}
+.sent h2{margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
 footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
@@ -124,7 +136,7 @@ def page(slug, title_ar, title_en, body_ar, body_en):
 <div class="tx" lang="ar" dir="rtl"><nav>{nav("ar")}</nav><p><a class="copy" href="copyright.html">© ٢٠٢٦ كلمات · جميع الحقوق محفوظة</a></p></div>
 <div class="tx" lang="en" dir="ltr"><nav>{nav("en")}</nav><p><a class="copy" href="copyright.html">© 2026 Kalimat · All rights reserved</a></p></div>
 </div></footer>
-{SCRIPT}
+{SCRIPT}{FORM_SCRIPT if slug == 'support.html' else ''}
 </body>
 </html>
 """
@@ -134,6 +146,35 @@ def card(h, *ps, id=None):
     body = "".join(p if p.startswith(("<ul", "<ol")) else f"<p>{p}</p>" for p in ps)
     ida = f' id="{id}"' if id else ""
     return f'<section class="card"{ida}><h2>{h}</h2>{body}</section>'
+
+def support_form(lang):
+    """The contact form on the support page. Messages go to the admin panel's Kalimat inbox; replies go by email."""
+    ar = lang == "ar"
+    t = (lambda a, e: a if ar else e)
+    return (f'<section class="card"><h2>{t("أرسل لنا رسالة", "Send us a message")}</h2>'
+            f'<p>{t("اكتب مشكلتك أو سؤالك وسنرد عليك بالبريد الإلكتروني خلال يومين عمل.", "Tell us what went wrong or what you need. We reply by email within two working days.")}</p>'
+            f'<form class="sf" novalidate data-lang="{lang}">'
+            f'<label for="sn-{lang}">{t("الاسم", "Your name")}</label><input id="sn-{lang}" name="name" required maxlength="80" autocomplete="name">'
+            f'<label for="se-{lang}">{t("البريد الإلكتروني", "Email")}</label><input id="se-{lang}" name="email" type="email" required maxlength="120" autocomplete="email" dir="ltr">'
+            f'<label for="sm-{lang}">{t("المشكلة أو السؤال", "Your message")}</label><textarea id="sm-{lang}" name="message" required maxlength="3000"></textarea>'
+            f'<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+            f'<button class="cta" type="submit">{t("إرسال", "Send")}</button>'
+            f'<p class="st" role="status" hidden></p>'
+            f'<p class="note">{t("نستخدم اسمك وبريدك فقط للرد عليك. تفضّل البريد؟ راسلنا على " + MAIL + ".", "We only use your name and email to reply to you. Prefer email? Write to " + MAIL + ".")}</p>'
+            f'</form></section>')
+
+FORM_SCRIPT = """<script>
+document.querySelectorAll('form.sf').forEach(function(f){var ar=f.dataset.lang==='ar',st=f.querySelector('.st'),b=f.querySelector('button');
+function say(m,bad){st.hidden=false;st.textContent=m;st.className='st'+(bad?' bad':'')}
+f.addEventListener('submit',function(e){e.preventDefault();
+var n=f.name.value.trim(),em=f.email.value.trim(),m=f.message.value.trim();
+if(!n||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)||!m){say(ar?'اكتب اسمك وبريدك الإلكتروني ورسالتك.':'Please add your name, your email and your message.',true);return}
+b.disabled=true;say(ar?'جارٍ الإرسال…':'Sending…');
+fetch('__API__',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({app:'kalimat',name:n,email:em,message:m,website:f.website.value,lang:f.dataset.lang})})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok||!j.ok)throw j})})
+.then(function(){f.closest('.card').innerHTML='<div class="sent"><h2>'+(ar?'وصلتنا رسالتك':'Message sent')+'</h2><p>'+(ar?'شكرًا لك. سنرد على ':'Thank you. We will reply to ')+em.replace(/[<>&"]/g,'')+(ar?' قريبًا.':' soon.')+'</p></div>'})
+.catch(function(j){b.disabled=false;say((j&&j.error)||(ar?'تعذّر الإرسال. حاول مرة أخرى أو راسلنا بالبريد.':'Could not send. Try again, or email us.'),true)})})});
+</script>""".replace("__API__", SUPPORT_API)
 
 def ul(*items):
     return "<ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul>"
@@ -156,8 +197,7 @@ index_en = """<h1>Play and learn Arabic</h1>
 
 # ---------- Support ----------
 support_ar = "<h1>الدعم</h1><p class=\"muted\">نسعد بمساعدتك.</p>" + "".join([
-    card("تواصل معنا", f"راسلنا على {MAIL} وسنرد خلال يومين عمل.",
-         f'<a class="cta" href="mailto:{EMAIL}">أرسل رسالة</a>'),
+    support_form("ar"),
     card("كيف ألعب؟",
          "<b>كلمات:</b> اسحب إصبعك على الحروف لتكوين كلمة، أو المس الحروف واحدًا تلو الآخر ثم المس ✓ في المنتصف.",
          "<b>الكلمات المتقاطعة:</b> المس أي مربع لتختاره، والمسه مرة ثانية للتبديل بين أفقي وعمودي، ثم اكتب الحروف."),
@@ -190,8 +230,7 @@ support_ar = "<h1>الدعم</h1><p class=\"muted\">نسعد بمساعدتك.</
          "في أوروبا والمملكة المتحدة وسويسرا تسألك اللعبة أول مرة عن موافقتك على الإعلانات. يمكنك تغيير اختيارك في أي وقت من <b>الإعدادات ← خيارات الخصوصية للإعلانات</b>."),
 ])
 support_en = "<h1>Support</h1><p class=\"muted\">We're happy to help.</p>" + "".join([
-    card("Contact us", f"Email {MAIL}. We reply within two working days.",
-         f'<a class="cta" href="mailto:{EMAIL}">Send an email</a>'),
+    support_form("en"),
     card("How do I play?",
          "<b>Letter wheel:</b> swipe across the letters to make a word, or tap them one by one and then tap ✓ in the middle.",
          "<b>Crossword:</b> tap a square to select it, tap it again to switch between across and down, then type the letters."),

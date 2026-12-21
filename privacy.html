@@ -37,6 +37,17 @@ a{color:var(--link);text-underline-offset:3px}
 .links a{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:16px 20px;text-decoration:none;color:var(--ink);font-weight:600;box-shadow:0 2px 10px rgba(22,33,62,.06)}
 .links a::after{content:"‹";color:var(--soft);font-size:22px}
 [dir=ltr] .links a::after{content:"›"}
+.sf label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.sf input,.sf textarea{width:100%;font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+.sf textarea{min-height:130px;resize:vertical}
+.sf input:focus,.sf textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.sf button{border:0;cursor:pointer;font:700 16px -apple-system,sans-serif;margin-top:14px;min-height:46px}
+.sf button:disabled{opacity:.6;cursor:default}
+.sf .hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
+.sf{position:relative}
+.sf .st{margin-top:10px;font-size:15px}.sf .st.bad{color:#C0392B}
+.sf .note{color:var(--soft);font-size:14px;margin-top:8px}
+.sent h2{margin-bottom:4px}
 footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--soft);font-size:15px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:8px}
 footer nav a{color:var(--ink);text-decoration:none;font-weight:600}
