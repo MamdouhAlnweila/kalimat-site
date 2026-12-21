@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Owner dashboard · كلماتٌ Kalimat</title>
+<style>
+:root{
+  --bg:#FBF6EC;--card:#FFFFFF;--ink:#16213E;--soft:#535C7A;--line:#E6DECD;--gold:#FFB82E;--chip:#FFE2A6;
+  --track:#F1EADB;--bad:#B3261E;--good:#2E7D4F;
+  --t-easy:#3E9A5B;--t-medium:#1E7F6E;--t-hard:#D98A1F;--t-advanced:#C9563C;--t-expert:#6B4BA3;--t-endless:#16213E;--t-none:#A7A08F;
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0B1128;--card:#18224A;--ink:#F3EEE3;--soft:#A9B1CC;--line:#2C3868;--chip:#4A3A12;--track:#222D5C;
+    --bad:#FF8A80;--good:#7BD69A;
+    --t-easy:#5CC27C;--t-medium:#3BB39B;--t-hard:#F2B652;--t-advanced:#F07A62;--t-expert:#A88BE0;--t-endless:#F3EEE3;--t-none:#5D6690;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic","Noto Sans",Tahoma,sans-serif}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:baseline;gap:10px;font-weight:800;font-size:20px}
+.brand .ar{font-size:24px;color:var(--gold);-webkit-text-stroke:.3px var(--ink)}
+.brand small{font-weight:600;color:var(--soft);font-size:13px}
+.who{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--soft);font-size:13px}
+nav.jump{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;max-width:1200px;margin:0 auto;scrollbar-width:none}
+nav.jump a{flex:none;text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+nav.jump a:hover{background:var(--chip)}
+main{padding:18px 0 60px}
+button,select,input{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#16213E}
+.btn:disabled{opacity:.5;cursor:progress}
+select,input[type=search],input[type=number]{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px}
+input[type=search]{min-width:220px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 18px;
+  box-shadow:0 2px 10px rgba(22,33,62,.05)}
+.card h2{margin:0 0 4px;font-size:19px}
+.card .sub{margin:0 0 14px;color:var(--soft);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.spread{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.tile .k{font-size:12px;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.tile .v{font-size:28px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--soft)}
+.tile.hl{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+h3{font-size:15px;margin:6px 0 10px}
+/* horizontal bars */
+.hbars{display:grid;grid-template-columns:minmax(90px,max-content) 1fr minmax(44px,max-content);gap:5px 10px;align-items:center;font-size:13px}
+.hbars .l{white-space:nowrap;color:var(--ink)}
+.hbars .t{background:var(--track);border-radius:6px;height:16px;overflow:hidden}
+.hbars .f{height:100%;background:var(--gold);border-radius:6px;min-width:2px}
+.hbars .n{text-align:end;font-variant-numeric:tabular-nums;color:var(--soft)}
+/* vertical columns */
+.vcols{display:flex;align-items:flex-end;gap:3px;height:180px;padding-top:18px;border-bottom:1px solid var(--line)}
+.vcols .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0;position:relative}
+.vcols .c .f{width:100%;background:var(--gold);border-radius:4px 4px 0 0;min-height:1px}
+.vcols .c .n{font-size:10px;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:2px}
+.vlabels{display:flex;gap:3px;font-size:10px;color:var(--soft)}
+.vlabels span{flex:1;text-align:center;min-width:0;overflow:hidden;white-space:nowrap}
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--card);font-weight:700;color:var(--soft);font-size:12px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:var(--ink)}
+th .arrow{color:var(--gold)}
+tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--bg) 55%,transparent)}
+td.num,th.num{text-align:end}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+.pill.guest{background:var(--track);color:var(--soft)}
+.tier{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.muted{color:var(--soft)}
+.err{color:var(--bad);font-weight:600;white-space:pre-wrap;word-break:break-word}
+.status{font-size:13px;color:var(--soft)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin:-4px 0 10px}
+.center{max-width:640px;margin:40px auto}
+.center h1{font-size:24px;margin:0 0 8px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+ol li{margin:6px 0}
+.uidbox{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.uidbox code{background:var(--chip);padding:6px 10px;border-radius:8px;font-size:14px;word-break:break-all}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
+bdi{unicode-bidi:isolate}
+[hidden]{display:none!important}
+@media (max-width:600px){
+  .tile .v{font-size:23px}
+  .card{padding:14px}
+  input[type=search]{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="ar" lang="ar">كلماتٌ</span><span>Kalimat</span><small>Owner dashboard</small></div>
+    <div class="who" id="who" hidden>
+      <span id="whoName"></span>
+      <button class="btn" id="btnRefresh" type="button">Refresh</button>
+      <button class="btn" id="btnSignOut" type="button">Sign out</button>
+    </div>
+  </div>
+  <nav class="jump" id="jump" hidden>
+    <a href="#s-totals">Totals</a><a href="#s-progress">Progress</a><a href="#s-stop">Where players stop</a>
+    <a href="#s-hard">Hardest levels</a><a href="#s-daily">Daily</a><a href="#s-board">Leaderboard</a><a href="#s-players">Players</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Shown while Firebase config is still REPLACE_ME -->
+  <section id="v-setup" class="card center" hidden>
+    <h1>Setup needed</h1>
+    <p>This dashboard isn't connected to Firebase yet. To connect it:</p>
+    <ol>
+      <li>Open the <a href="https://console.firebase.google.com/" target="_blank" rel="noopener">Firebase console</a> → your project → ⚙️ <b>Project settings</b> → <b>General</b>.</li>
+      <li>Under <b>Your apps</b>, click <b>Add app</b> → <b>Web</b> (<code>&lt;/&gt;</code>). Name it <code>admin</code>. Leave Hosting <b>unticked</b>.</li>
+      <li>Copy the values from the <code>firebaseConfig</code> it shows.</li>
+      <li>Open <code>Website/admin.html</code> in a text editor. Find <code>const FIREBASE_CONFIG</code> near the bottom of the file and replace each <code>REPLACE_ME</code> with the matching value.</li>
+      <li>In the console, go to <b>Authentication → Settings → Authorized domains</b> and add <code>malnweila.github.io</code>.</li>
+      <li>Publish the site, open this page, and sign in with Google. Then follow <code>backend/SETUP.md</code> step 9 to make yourself an admin.</li>
+    </ol>
+    <p class="muted">The web config values aren't secret; the Firestore rules protect the data. Only accounts listed in <code>admins/</code> can read player data.</p>
+  </section>
+
+  <!-- 2. Signed out -->
+  <section id="v-signin" class="card center" hidden>
+    <h1>Sign in</h1>
+    <p>Only the owner's Google account can use this page.</p>
+    <button class="btn primary" id="btnSignIn" type="button">Sign in with Google</button>
+    <p class="err" id="signinErr"></p>
+  </section>
+
+  <!-- 3. Signed in but not in admins/ -->
+  <section id="v-denied" class="card center" hidden>
+    <h1>Not authorized</h1>
+    <p>You're signed in, but this account isn't an admin.</p>
+    <p>If this is the owner's account, copy this <b>User UID</b> and create the document <code>admins/&lt;UID&gt;</code> with field <code>role</code> = <code>"owner"</code> in the Firebase console (Firestore Database → Start collection → <code>admins</code>). See <code>backend/SETUP.md</code> step 9.</p>
+    <div class="uidbox"><code id="deniedUid"></code><button class="btn" id="btnCopyUid" type="button">Copy</button></div>
+    <p class="err" id="deniedErr"></p>
+    <button class="btn" id="btnSignOut2" type="button">Sign out</button>
+  </section>
+
+  <!-- 4. Fatal / loading -->
+  <section id="v-loading" class="card center"><p class="status" id="loadingMsg">Loading…</p></section>
+  <section id="v-fatal" class="card center" hidden><h1>Something went wrong</h1><p class="err" id="fatalMsg"></p></section>
+
+  <!-- 5. Dashboard -->
+  <div id="v-dash" hidden>
+    <p class="status" id="readsInfo"></p>
+
+    <section class="card" id="s-totals">
+      <h2>Totals</h2>
+      <p class="sub">Server-side counts across all players. They aren't affected by the load limits below.</p>
+      <div class="tiles" id="tiles"></div>
+      <p class="err" id="totalsErr"></p>
+    </section>
+
+    <section class="card" id="s-progress">
+      <div class="row spread">
+        <div><h2>How far players get</h2>
+          <p class="sub" id="progressSub">Highest finished level per player, by mode.</p></div>
+        <div class="row">
+          <label class="status">Players to load
+            <select id="playerCap">
+              <option value="2000">2,000</option><option value="10000" selected>10,000</option>
+              <option value="25000">25,000</option><option value="50000">50,000</option>
+            </select></label>
+          <button class="btn" id="btnPlayers" type="button">Reload players</button>
+        </div>
+      </div>
+      <div class="legend" id="tierLegend"></div>
+      <div class="grid2" id="progressCharts"></div>
+      <p class="err" id="playersErr"></p>
+    </section>
+
+    <section class="card" id="s-stop">
+      <h2>Where players stop</h2>
+      <p class="sub">Players with no activity for 7+ days. The chart shows the highest level they finished in each mode (top 20 levels). This is where they gave up.</p>
+      <div class="grid2" id="stopCharts"></div>
+    </section>
+
+    <section class="card" id="s-hard">
+      <div class="row spread">
+        <div><h2>Hardest levels</h2>
+          <p class="sub">From finished-level results (<code>players/*/levels</code>), newest first. Average time and hints per level.</p></div>
+        <div class="row">
+          <label class="status">Mode
+            <select id="lvMode"><option value="all">All</option><option value="wheel">Wheel</option><option value="crossword">Crossword</option><option value="daily">Daily</option></select></label>
+          <label class="status">Max results
+            <select id="lvCap"><option value="1000">1,000</option><option value="5000" selected>5,000</option><option value="20000">20,000</option></select></label>
+          <label class="status">Min plays
+            <input type="number" id="lvMin" value="3" min="1" max="1000" style="width:70px"></label>
+          <button class="btn primary" id="btnLevels" type="button">Load results</button>
+        </div>
+      </div>
+      <p class="status" id="levelsInfo">Not loaded yet. Each result loaded costs one document read.</p>
+      <div id="hardOut"></div>
+      <p class="err" id="levelsErr"></p>
+    </section>
+
+    <section class="card" id="s-daily">
+      <h2>Daily puzzle participation</h2>
+      <p class="sub">Players who finished each day's puzzle, last 30 days (puzzle date = the player's local date).</p>
+      <div id="dailyOut"></div>
+      <p class="err" id="dailyErr"></p>
+    </section>
+
+    <section class="card" id="s-board">
+      <h2>Leaderboard: top 100</h2>
+      <p class="sub">What players see in the app (players who chose a nickname). The hidden #tag is shown here only.</p>
+      <div class="tablewrap" id="boardOut"></div>
+      <p class="err" id="boardErr"></p>
+    </section>
+
+    <section class="card" id="s-vip">
+      <h2>VIP gifts</h2>
+      <p class="sub">Give someone Kalimat VIP for free (no ads + endless levels), e.g. family. Ask them for the name shown in the app under Settings → Profile (like <code>Mama#0427</code>). It turns on the next time they open the game. Players must be loaded below first.</p>
+      <div class="row">
+        <input type="search" id="vipFind" placeholder="Nickname, name#1234 or UID" aria-label="Find a player" style="min-width:240px">
+        <select id="vipFor" aria-label="How long">
+          <option value="0">Forever</option><option value="30">1 month</option><option value="90">3 months</option><option value="365">1 year</option>
+        </select>
+        <input type="text" id="vipNote" placeholder="Note (only you see it), e.g. Mom" maxlength="60" aria-label="Note">
+      </div>
+      <div class="tablewrap" id="vipMatches"></div>
+      <h3 style="margin-top:18px">Current gifts</h3>
+      <div class="tablewrap" id="vipList"><p class="muted">Loading…</p></div>
+      <p class="err" id="vipErr"></p>
+    </section>
+
+    <section class="card" id="s-players">
+      <div class="row spread">
+        <div><h2>Players</h2><p class="sub" id="playersSub">Click a column header to sort it.</p></div>
+        <div class="row">
+          <input type="search" id="pSearch" placeholder="Search nickname, name#1234, UID, version…" aria-label="Search players">
+          <select id="pProvider" aria-label="Account type"><option value="">All players</option><option value="named">With a name</option><option value="unnamed">No name yet</option></select>
+          <select id="pPlatform" aria-label="Platform"><option value="">All platforms</option><option value="ios">iOS</option><option value="android">Android</option></select>
+          <button class="btn" id="btnCsv" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div class="tablewrap" id="playersTable"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+</main>
+
+<!-- ==========================================================================
+     FIREBASE CONFIG: replace every REPLACE_ME (see the setup steps above,
+     or backend/SETUP.md). These values come from Firebase console → Project
+     settings → General → Your apps → Web app. They are NOT secret.
+     ========================================================================== -->
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyALDdCP-oUiMbP78aPIcrS8tTBQQ7ZuTNM",
+  authDomain: "kalimat-59ffc.firebaseapp.com",
+  projectId: "kalimat-59ffc",
+  storageBucket: "kalimat-59ffc.firebasestorage.app",
+  messagingSenderId: "119551161863",
+  appId: "1:119551161863:web:0c0b6d8e0dd4c77adedca2"
+};
+window.FIREBASE_CONFIG = FIREBASE_CONFIG;
+</script>
+
+<script type="module">
+// Firebase JS SDK (modular), pinned version, loaded from gstatic only after the
+// config is filled in.
+const SDK_VERSION = '10.14.1';
+const SDK = `https://www.gstatic.com/firebasejs/${SDK_VERSION}`;
+
+const PAGE = 1000;               // documents per page when loading
+const DAY = 86400000;
+const TIERS = ['easy', 'medium', 'hard', 'advanced', 'expert'];
+const TIER_LABEL = { none: 'None yet', easy: 'Easy', medium: 'Medium', hard: 'Hard', advanced: 'Advanced', expert: 'Expert', endless: 'Endless 1001+' };
+const MODE_LABEL = { wheel: 'Letter wheel', crossword: 'Crossword', daily: 'Daily' };
+
+// ------------------------------------------------------------------ helpers
+const $ = (id) => document.getElementById(id);
+const VIEWS = ['v-setup', 'v-signin', 'v-denied', 'v-loading', 'v-fatal', 'v-dash'];
+function show(view) {
+  for (const v of VIEWS) $(v).hidden = v !== view;
+  const dash = view === 'v-dash';
+  $('jump').hidden = !dash;
+}
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const fmt = (n) => (n == null || Number.isNaN(n) ? '–' : Number(n).toLocaleString('en-US'));
+const pct = (a, b) => (b ? `${Math.round((a / b) * 1000) / 10}%` : '–');
+function toDate(ts) {
+  if (!ts) return null;
+  if (typeof ts.toDate === 'function') return ts.toDate();
+  if (ts instanceof Date) return ts;
+  return null;
+}
+function ago(d) {
+  if (!d) return '–';
+  const s = (Date.now() - d.getTime()) / 1000;
+  if (s < 60) return 'just now';
+  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)} h ago`;
+  if (s < 86400 * 60) return `${Math.floor(s / 86400)} d ago`;
+  return d.toISOString().slice(0, 10);
+}
+const iso = (d) => (d ? d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '');
+function mmss(sec) {
+  if (sec == null || Number.isNaN(sec)) return '–';
+  const s = Math.round(sec);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function tierOf(id) {
+  if (!id || id < 1) return 'none';
+  if (id > 1000) return 'endless';
+  return TIERS[Math.min(4, Math.floor((id - 1) / 200))];
+}
+function dateKeyLabel(k) {
+  const s = String(k);
+  return s.length === 8 ? `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6)}` : s;
+}
+function levelLabel(mode, level) {
+  return mode === 'daily' ? dateKeyLabel(level) : `#${level}`;
+}
+function errText(e) {
+  const code = e && e.code ? `[${e.code}] ` : '';
+  return code + (e && e.message ? e.message : String(e));
+}
+// Error text with Firebase console links clickable (e.g. "create index" links).
+function errHtml(e) {
+  return esc(errText(e)).replace(/(https:\/\/console\.firebase\.google\.com\/[^\s<"]+)/g,
+    '<a href="$1" target="_blank" rel="noopener">$1</a>');
+}
+function setErr(id, e) {
+  const el = $(id);
+  if (!e) { el.innerHTML = ''; return; }
+  console.error(e);
+  el.innerHTML = errHtml(e);
+}
+
+// Horizontal bar chart. items: [{label (html), value, color?, title?}]
+function hbars(items, { total } = {}) {
+  if (!items.length) return '<p class="muted">No data yet.</p>';
+  const max = Math.max(1, ...items.map((i) => i.value));
+  return `<div class="hbars">${items.map((i) => `
+    <div class="l">${i.label}</div>
+    <div class="t" title="${esc(i.title ?? `${fmt(i.value)}`)}"><div class="f" style="width:${(i.value / max) * 100}%;${i.color ? `background:${i.color}` : ''}"></div></div>
+    <div class="n">${fmt(i.value)}${total ? ` <span class="muted">· ${pct(i.value, total)}</span>` : ''}</div>`).join('')}</div>`;
+}
+// Vertical columns. items: [{label, value, title}]
+function vcols(items) {
+  const max = Math.max(1, ...items.map((i) => i.value));
+  const every = Math.ceil(items.length / 10);
+  return `<div class="vcols">${items.map((i) => `
+      <div class="c" title="${esc(i.title)}"><div class="n">${i.value ? fmt(i.value) : ''}</div>
+      <div class="f" style="height:${(i.value / max) * 85}%"></div></div>`).join('')}</div>
+    <div class="vlabels">${items.map((i, ix) => `<span>${ix % every === 0 || ix === items.length - 1 ? esc(i.label) : ''}</span>`).join('')}</div>`;
+}
+const tierDot = (t) => `<span class="tier" style="background:var(--t-${t})"></span>`;
+
+// ------------------------------------------------------------------ boot
+const cfg = window.FIREBASE_CONFIG;
+function configured(c) {
+  return !!c && ['apiKey', 'authDomain', 'projectId', 'appId'].every(
+    (k) => typeof c[k] === 'string' && c[k].trim() !== '' && !c[k].includes('REPLACE_ME'));
+}
+
+if (!configured(cfg)) {
+  show('v-setup');
+} else {
+  boot().catch((e) => { $('fatalMsg').innerHTML = errHtml(e); show('v-fatal'); });
+}
+
+async function boot() {
+  $('loadingMsg').textContent = 'Loading Firebase…';
+  const [appMod, A, F] = await Promise.all([
+    import(`${SDK}/firebase-app.js`),
+    import(`${SDK}/firebase-auth.js`),
+    import(`${SDK}/firebase-firestore.js`),
+  ]);
+  const app = appMod.initializeApp(cfg);
+  const auth = A.getAuth(app);
+  const db = F.getFirestore(app);
+  const ctx = { A, F, auth, db, reads: 0, players: [], levels: [], user: null };
+
+  $('btnSignIn').onclick = async () => {
+    $('signinErr').textContent = '';
+    try {
+      const provider = new A.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      await A.signInWithPopup(auth, provider);
+    } catch (e) {
+      let msg = errText(e);
+      if (e.code === 'auth/unauthorized-domain') {
+        msg = `This website's domain (${location.hostname}) isn't authorized. Add it in Firebase console → Authentication → Settings → Authorized domains.`;
+      } else if (e.code === 'auth/operation-not-allowed') {
+        msg = 'Google sign-in is turned off. Turn it on in Firebase console → Authentication → Sign-in method → Google.';
+      } else if (e.code === 'auth/popup-blocked') {
+        msg = 'The browser blocked the sign-in popup. Allow popups for this site and try again.';
+      } else if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') {
+        msg = '';
+      }
+      $('signinErr').textContent = msg;
+    }
+  };
+  const doSignOut = () => A.signOut(auth);
+  $('btnSignOut').onclick = doSignOut;
+  $('btnSignOut2').onclick = doSignOut;
+  $('btnCopyUid').onclick = () => navigator.clipboard?.writeText($('deniedUid').textContent);
+
+  A.onAuthStateChanged(auth, async (user) => {
+    ctx.user = user;
+    $('who').hidden = true;
+    if (!user) { show('v-signin'); return; }
+    show('v-loading');
+    $('loadingMsg').textContent = 'Checking access…';
+    let isAdmin = false;
+    $('deniedErr').textContent = '';
+    try {
+      const snap = await F.getDoc(F.doc(db, 'admins', user.uid));
+      ctx.reads += 1;
+      isAdmin = snap.exists();
+    } catch (e) {
+      // permission-denied here means the rules are not deployed yet (or not this version)
+      $('deniedErr').innerHTML = errHtml(e);
+    }
+    if (!isAdmin) {
+      $('deniedUid').textContent = user.uid;
+      show('v-denied');
+      return;
+    }
+    $('whoName').textContent = user.email || user.displayName || user.uid;
+    $('who').hidden = false;
+    show('v-dash');
+    loadAll(ctx);
+  });
+
+  $('btnRefresh').onclick = () => loadAll(ctx);
+  $('btnPlayers').onclick = () => loadPlayers(ctx);
+  $('btnLevels').onclick = () => loadLevels(ctx);
+  $('lvMin').onchange = () => renderHard(ctx);
+  $('btnCsv').onclick = () => exportCsv(ctx);
+  $('vipFind').addEventListener('input', () => renderVipMatches(ctx));
+  for (const id of ['pSearch', 'pProvider', 'pPlatform']) {
+    $(id).addEventListener('input', () => { table.page = 0; renderPlayersTable(ctx); });
+  }
+  $('tierLegend').innerHTML = ['none', ...TIERS, 'endless'].map((t) => `<span>${tierDot(t)}${TIER_LABEL[t]}</span>`).join('') +
+    '<span class="muted">(tiers: 200 levels each, 1–200 Easy … 801–1000 Expert)</span>';
+}
+
+function bumpReads(ctx, n) {
+  ctx.reads += n;
+  $('readsInfo').textContent = `≈ ${fmt(ctx.reads)} document reads used by this page since it was opened. The free Spark plan allows 50,000 reads a day.`;
+}
+
+async function loadAll(ctx) {
+  const btn = $('btnRefresh');
+  btn.disabled = true;
+  try {
+    await Promise.all([loadTotals(ctx), loadDaily(ctx), loadBoard(ctx), loadPlayers(ctx), loadVip(ctx)]);
+    if (ctx.vip) renderVipList(ctx);   // names, now that players are loaded
+    if (ctx.levels.length) renderHard(ctx);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ------------------------------------------------------------------ totals
+async function count(ctx, q) {
+  const snap = await ctx.F.getCountFromServer(q);
+  bumpReads(ctx, Math.max(1, Math.ceil(snap.data().count / 1000)));
+  return snap.data().count;
+}
+
+async function loadTotals(ctx) {
+  const { F, db } = ctx;
+  setErr('totalsErr', null);
+  $('tiles').innerHTML = '<p class="status">Counting…</p>';
+  const players = F.collection(db, 'players');
+  const since = (days) => F.Timestamp.fromMillis(Date.now() - days * DAY);
+  const qs = {
+    total: players,
+    ios: F.query(players, F.where('platform', '==', 'ios')),
+    android: F.query(players, F.where('platform', '==', 'android')),
+    a1: F.query(players, F.where('lastActiveAt', '>=', since(1))),
+    a7: F.query(players, F.where('lastActiveAt', '>=', since(7))),
+    a30: F.query(players, F.where('lastActiveAt', '>=', since(30))),
+    new7: F.query(players, F.where('createdAt', '>=', since(7))),
+    board: F.collection(db, 'leaderboard'),
+  };
+  const c = {};
+  try {
+    await Promise.all(Object.entries(qs).map(async ([k, q]) => { c[k] = await count(ctx, q); }));
+  } catch (e) {
+    setErr('totalsErr', e);
+    $('tiles').innerHTML = '';
+    return;
+  }
+  const t = (k, v, s, hl) => `<div class="tile${hl ? ' hl' : ''}"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="s">${s ?? ''}</div></div>`;
+  $('tiles').innerHTML = [
+    t('Players', c.total, `${fmt(c.new7)} new in 7 days`, true),
+    t('iOS', c.ios, pct(c.ios, c.total)),
+    t('Android', c.android, pct(c.android, c.total)),
+    t('Active 24 h', c.a1, pct(c.a1, c.total), true),
+    t('Active 7 days', c.a7, pct(c.a7, c.total)),
+    t('Active 30 days', c.a30, pct(c.a30, c.total)),
+    t('On leaderboard', c.board, pct(c.board, c.total)),
+  ].join('');
+}
+
+// ------------------------------------------------------------------ players
+async function loadPlayers(ctx) {
+  const { F, db } = ctx;
+  const cap = Number($('playerCap').value) || 10000;
+  const btn = $('btnPlayers');
+  btn.disabled = true;
+  setErr('playersErr', null);
+  const out = [];
+  let last = null;
+  try {
+    while (out.length < cap) {
+      const parts = [F.collection(db, 'players'), F.orderBy(F.documentId()), F.limit(Math.min(PAGE, cap - out.length))];
+      if (last) parts.splice(2, 0, F.startAfter(last));
+      const snap = await F.getDocs(F.query(...parts));
+      bumpReads(ctx, Math.max(1, snap.size));
+      snap.forEach((d) => out.push({ id: d.id, ...d.data() }));
+      $('progressSub').textContent = `Loading players… ${fmt(out.length)}`;
+      if (snap.size < PAGE) break;
+      last = snap.docs[snap.docs.length - 1];
+    }
+  } catch (e) {
+    setErr('playersErr', e);
+  } finally {
+    btn.disabled = false;
+  }
+  ctx.players = out.map(normPlayer);
+  $('progressSub').textContent = `Highest finished level per player, by mode. Based on ${fmt(ctx.players.length)} loaded players` +
+    (ctx.players.length >= cap ? ` (limit reached; raise "Players to load" to see everyone).` : '.');
+  renderProgress(ctx);
+  renderStops(ctx);
+  table.page = 0;
+  renderPlayersTable(ctx);
+}
+
+function normPlayer(p) {
+  const prog = (m) => ({ done: m?.done ?? 0, highest: m?.highest ?? 0, current: m?.current ?? 0 });
+  return {
+    uid: p.id,
+    nickname: typeof p.nickname === 'string' ? p.nickname : '',
+    tag: typeof p.tag === 'string' ? p.tag : '',
+    provider: p.provider ?? '',
+    platform: p.platform ?? '',
+    appVersion: p.appVersion ?? '',
+    lang: p.lang ?? '',
+    coins: p.coins ?? 0,
+    wheel: prog(p.wheel),
+    crossword: prog(p.crossword),
+    dailyDone: p.dailyDone ?? 0,
+    totalDone: p.totalDone ?? 0,
+    noAds: !!p.noAds,
+    lastActive: toDate(p.lastActiveAt),
+    created: toDate(p.createdAt),
+  };
+}
+
+function renderProgress(ctx) {
+  const P = ctx.players;
+  const html = ['wheel', 'crossword'].map((mode) => {
+    const byTier = Object.fromEntries(['none', ...TIERS, 'endless'].map((t) => [t, 0]));
+    const buckets = new Map();
+    for (const p of P) {
+      const h = p[mode].highest;
+      byTier[tierOf(h)]++;
+      const b = h <= 0 ? 0 : h > 1000 ? 1001 : Math.ceil(h / 50);
+      buckets.set(b, (buckets.get(b) ?? 0) + 1);
+    }
+    const tierItems = Object.entries(byTier).map(([t, v]) => ({ label: `${tierDot(t)}${TIER_LABEL[t]}`, value: v, color: `var(--t-${t})` }));
+    const bucketItems = [];
+    for (let b = 0; b <= 20; b++) {
+      const label = b === 0 ? 'None yet' : `${(b - 1) * 50 + 1}–${b * 50}`;
+      const t = b === 0 ? 'none' : tierOf((b - 1) * 50 + 1);
+      bucketItems.push({ label: `${tierDot(t)}${label}`, value: buckets.get(b) ?? 0, color: `var(--t-${t})` });
+    }
+    if (buckets.get(1001)) bucketItems.push({ label: `${tierDot('endless')}1001+`, value: buckets.get(1001), color: 'var(--t-endless)' });
+    return `<div><h3>${MODE_LABEL[mode]}: by tier</h3>${hbars(tierItems, { total: P.length })}
+      <h3 style="margin-top:18px">${MODE_LABEL[mode]}: by 50 levels</h3>${hbars(bucketItems, { total: P.length })}</div>`;
+  }).join('');
+  $('progressCharts').innerHTML = P.length ? html : '<p class="muted">No players loaded.</p>';
+}
+
+function renderStops(ctx) {
+  const cutoff = Date.now() - 7 * DAY;
+  const gone = ctx.players.filter((p) => p.lastActive && p.lastActive.getTime() < cutoff);
+  const html = ['wheel', 'crossword'].map((mode) => {
+    const m = new Map();
+    let zero = 0;
+    for (const p of gone) {
+      const h = p[mode].highest;
+      if (h <= 0) { zero++; continue; }
+      m.set(h, (m.get(h) ?? 0) + 1);
+    }
+    const top = [...m.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, 20)
+      .map(([lvl, v]) => ({ label: `${tierDot(tierOf(lvl))}Level ${lvl}`, value: v, color: `var(--t-${tierOf(lvl)})`, title: `${v} inactive players stopped after level ${lvl} (${TIER_LABEL[tierOf(lvl)]})` }));
+    return `<div><h3>${MODE_LABEL[mode]}</h3>
+      <p class="status">${fmt(gone.length)} inactive players · ${fmt(zero)} never finished a ${mode} level</p>
+      ${hbars(top, { total: gone.length })}</div>`;
+  }).join('');
+  $('stopCharts').innerHTML = ctx.players.length ? html : '<p class="muted">No players loaded.</p>';
+}
+
+// ------------------------------------------------------------------ levels
+async function loadLevels(ctx) {
+  const { F, db } = ctx;
+  const cap = Number($('lvCap').value) || 5000;
+  const mode = $('lvMode').value;
+  const btn = $('btnLevels');
+  btn.disabled = true;
+  setErr('levelsErr', null);
+  const out = [];
+  let last = null;
+  try {
+    const cg = F.collectionGroup(db, 'levels');
+    // Indexes: completedAt (collection-group field override) for "all";
+    // composite (mode ASC, completedAt DESC) for one mode. See backend/firestore.indexes.json.
+    const base = mode === 'all'
+      ? [cg, F.orderBy('completedAt', 'desc')]
+      : [cg, F.where('mode', '==', mode), F.orderBy('completedAt', 'desc')];
+    while (out.length < cap) {
+      const parts = [...base];
+      if (last) parts.push(F.startAfter(last));
+      parts.push(F.limit(Math.min(PAGE, cap - out.length)));
+      const snap = await F.getDocs(F.query(...parts));
+      bumpReads(ctx, Math.max(1, snap.size));
+      snap.forEach((d) => out.push(d.data()));
+      $('levelsInfo').textContent = `Loading… ${fmt(out.length)} results`;
+      if (snap.size < PAGE) break;
+      last = snap.docs[snap.docs.length - 1];
+    }
+  } catch (e) {
+    setErr('levelsErr', e);
+  } finally {
+    btn.disabled = false;
+  }
+  ctx.levels = out;
+  ctx.levelsMode = mode;
+  ctx.levelsCapped = out.length >= cap;
+  renderHard(ctx);
+}
+
+function renderHard(ctx) {
+  const L = ctx.levels;
+  const minPlays = Math.max(1, Number($('lvMin').value) || 1);
+  if (!L.length) {
+    $('levelsInfo').textContent = 'No results loaded.';
+    $('hardOut').innerHTML = '';
+    return;
+  }
+  const dates = L.map((l) => toDate(l.completedAt)).filter(Boolean);
+  const newest = dates.length ? new Date(Math.max(...dates.map((d) => d.getTime()))) : null;
+  const oldest = dates.length ? new Date(Math.min(...dates.map((d) => d.getTime()))) : null;
+  $('levelsInfo').textContent = `Loaded ${fmt(L.length)} results (${ctx.levelsMode === 'all' ? 'all modes' : MODE_LABEL[ctx.levelsMode]})` +
+    (oldest ? `, finished ${oldest.toISOString().slice(0, 10)} → ${newest.toISOString().slice(0, 10)}` : '') +
+    (ctx.levelsCapped ? '. The limit was reached, so these are the newest results only.' : '. This is everything.') +
+    ` Levels with fewer than ${minPlays} plays are hidden.`;
+
+  const agg = new Map();
+  for (const l of L) {
+    if (!l || typeof l.level !== 'number') continue;
+    const key = `${l.mode}-${l.level}`;
+    let a = agg.get(key);
+    if (!a) { a = { mode: l.mode, level: l.level, tier: l.tier, n: 0, sec: 0, hints: 0, wrong: 0 }; agg.set(key, a); }
+    a.n++; a.sec += l.seconds ?? 0; a.hints += l.hints ?? 0; a.wrong += l.wrong ?? 0;
+  }
+  const rows = [...agg.values()].filter((a) => a.n >= minPlays)
+    .map((a) => ({ ...a, avgSec: a.sec / a.n, avgHints: a.hints / a.n, avgWrong: a.wrong / a.n }));
+
+  const modes = ['wheel', 'crossword', 'daily'].filter((m) => agg.size && [...agg.values()].some((a) => a.mode === m));
+  const tbl = (list) => `<div class="tablewrap"><table><thead><tr>
+      <th>Level</th><th>Tier</th><th class="num">Plays</th><th class="num">Avg time</th><th class="num">Avg hints</th><th class="num">Avg wrong</th></tr></thead><tbody>
+      ${list.map((r) => `<tr><td>${esc(levelLabel(r.mode, r.level))}</td>
+        <td>${r.mode === 'daily' ? 'daily' : `${tierDot(esc(tierKey(r.tier)))}${esc(r.tier ?? '')}`}</td>
+        <td class="num">${fmt(r.n)}</td><td class="num">${mmss(r.avgSec)}</td>
+        <td class="num">${r.avgHints.toFixed(2)}</td><td class="num">${r.avgWrong.toFixed(2)}</td></tr>`).join('') ||
+        '<tr><td colspan="6" class="muted">No level has enough plays yet.</td></tr>'}
+      </tbody></table></div>`;
+  $('hardOut').innerHTML = modes.map((m) => {
+    const mine = rows.filter((r) => r.mode === m);
+    const slow = [...mine].sort((a, b) => b.avgSec - a.avgSec).slice(0, 20);
+    const hinted = [...mine].sort((a, b) => b.avgHints - a.avgHints || b.avgSec - a.avgSec).slice(0, 20);
+    const all = [...agg.values()].filter((a) => a.mode === m);
+    const n = all.reduce((s, a) => s + a.n, 0);
+    const avg = n ? all.reduce((s, a) => s + a.sec, 0) / n : 0;
+    return `<h3 style="margin-top:16px">${MODE_LABEL[m]} <span class="status">· ${fmt(n)} results · ${fmt(all.length)} levels · overall avg ${mmss(avg)}</span></h3>
+      <div class="grid2"><div><h3 class="status">Slowest (top 20 by average time)</h3>${tbl(slow)}</div>
+      <div><h3 class="status">Most hints (top 20 by average hints)</h3>${tbl(hinted)}</div></div>`;
+  }).join('');
+}
+const tierKey = (t) => (TIERS.includes(t) ? t : 'none');
+
+// ------------------------------------------------------------------ daily
+function dateKey(d) {
+  return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+}
+async function loadDaily(ctx) {
+  const { F, db } = ctx;
+  setErr('dailyErr', null);
+  $('dailyOut').innerHTML = '<p class="status">Counting…</p>';
+  const days = [];
+  const today = new Date();
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+    days.push({ d, key: dateKey(d) });
+  }
+  try {
+    const cg = F.collectionGroup(db, 'levels');
+    // Index: levels (mode ASC, level ASC), collection-group scope.
+    const counts = await Promise.all(days.map((x) =>
+      count(ctx, F.query(cg, F.where('mode', '==', 'daily'), F.where('level', '==', x.key)))));
+    const items = days.map((x, i) => ({
+      label: `${x.d.getDate()}/${x.d.getMonth() + 1}`,
+      value: counts[i],
+      title: `${dateKeyLabel(x.key)}: ${fmt(counts[i])} players`,
+    }));
+    const total = counts.reduce((a, b) => a + b, 0);
+    const last7 = counts.slice(-7).reduce((a, b) => a + b, 0);
+    $('dailyOut').innerHTML = `<p class="status">30-day total ${fmt(total)} · last 7 days ${fmt(last7)} · average ${fmt(Math.round(total / 30))} per day</p>${vcols(items)}`;
+  } catch (e) {
+    $('dailyOut').innerHTML = '';
+    setErr('dailyErr', e);
+  }
+}
+
+// ------------------------------------------------------------------ leaderboard
+async function loadBoard(ctx) {
+  const { F, db } = ctx;
+  setErr('boardErr', null);
+  try {
+    const snap = await F.getDocs(F.query(F.collection(db, 'leaderboard'),
+      F.orderBy('totalDone', 'desc'), F.orderBy('updatedAt', 'asc'), F.limit(100)));
+    bumpReads(ctx, Math.max(1, snap.size));
+    const rows = snap.docs.map((d, i) => {
+      const b = d.data();
+      return `<tr><td class="num">${i + 1}</td><td><bdi>${esc(b.nickname)}</bdi>${b.tag ? ` <span class="muted">#${esc(b.tag)}</span>` : ''}</td>
+        <td class="num"><b>${fmt(b.totalDone)}</b></td><td class="num">${fmt(b.wheel)}</td><td class="num">${fmt(b.crossword)}</td>
+        <td>${esc(b.platform)}</td><td title="${esc(iso(toDate(b.updatedAt)))}">${ago(toDate(b.updatedAt))}</td>
+        <td><code class="muted" title="${esc(d.id)}">${esc(d.id.slice(0, 8))}…</code></td></tr>`;
+    }).join('');
+    $('boardOut').innerHTML = `<table><thead><tr><th class="num">#</th><th>Nickname</th><th class="num">Total</th><th class="num">Wheel</th>
+      <th class="num">Crossword</th><th>Platform</th><th>Updated</th><th>UID</th></tr></thead>
+      <tbody>${rows || '<tr><td colspan="8" class="muted">Nobody on the leaderboard yet.</td></tr>'}</tbody></table>`;
+  } catch (e) {
+    $('boardOut').innerHTML = '';
+    setErr('boardErr', e);
+  }
+}
+
+// ------------------------------------------------------------------ player table
+const COLS = [
+  { k: 'nickname', h: 'Nickname', v: (p) => p.nickname || '', cell: (p) => p.nickname ? `<bdi>${esc(p.nickname)}</bdi>${p.tag ? ` <span class="muted">#${esc(p.tag)}</span>` : ''}` : '<span class="pill guest">No name yet</span>' },
+  { k: 'platform', h: 'Platform', v: (p) => p.platform },
+  { k: 'appVersion', h: 'Version', v: (p) => p.appVersion },
+  { k: 'lang', h: 'Lang', v: (p) => p.lang },
+  { k: 'wheel', h: 'Wheel done / highest', num: true, v: (p) => p.wheel.done, cell: (p) => `${fmt(p.wheel.done)} <span class="muted">/ ${fmt(p.wheel.highest)}</span>` },
+  { k: 'crossword', h: 'Crossword done / highest', num: true, v: (p) => p.crossword.done, cell: (p) => `${fmt(p.crossword.done)} <span class="muted">/ ${fmt(p.crossword.highest)}</span>` },
+  { k: 'dailyDone', h: 'Daily', num: true, v: (p) => p.dailyDone },
+  { k: 'totalDone', h: 'Total', num: true, v: (p) => p.totalDone },
+  { k: 'coins', h: 'Coins', num: true, v: (p) => p.coins },
+  { k: 'lastActive', h: 'Last active', v: (p) => (p.lastActive ? p.lastActive.getTime() : 0), cell: (p) => `<span title="${esc(iso(p.lastActive))}">${ago(p.lastActive)}</span>` },
+  { k: 'created', h: 'Joined', v: (p) => (p.created ? p.created.getTime() : 0), cell: (p) => (p.created ? p.created.toISOString().slice(0, 10) : '–') },
+  { k: 'uid', h: 'UID', v: (p) => p.uid, cell: (p) => `<code class="muted" title="${esc(p.uid)}">${esc(p.uid.slice(0, 8))}…</code>` },
+];
+const table = { sort: 'lastActive', dir: -1, page: 0, size: 50 };
+
+// ---------------------------------------------------------------- VIP gifts
+// vipGrants/{uid} = { active, until?, note, grantedAt }. Only admins can write (firestore.rules).
+async function loadVip(ctx) {
+  const { F, db } = ctx;
+  $('vipErr').textContent = '';
+  try {
+    const snap = await F.getDocs(F.collection(db, 'vipGrants'));
+    bumpReads(ctx, Math.max(1, snap.size));
+    ctx.vip = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    renderVipList(ctx);
+    renderVipMatches(ctx);
+  } catch (e) { setErr('vipErr', e); $('vipList').innerHTML = ''; }
+}
+
+function vipLabel(uid, ctx) {
+  const p = ctx.players.find((x) => x.uid === uid);
+  return p && p.nickname ? `${esc(p.nickname)}<span class="muted">#${esc(p.tag)}</span>` : `<span class="muted">${esc(uid)}</span>`;
+}
+
+function renderVipList(ctx) {
+  const rows = (ctx.vip ?? []).filter((g) => g.active);
+  if (!rows.length) { $('vipList').innerHTML = '<p class="muted">No gifts yet.</p>'; return; }
+  const now = Date.now();
+  $('vipList').innerHTML = `<table><thead><tr><th>Player</th><th>Until</th><th>Note</th><th></th></tr></thead><tbody>${rows.map((g) => {
+    const until = toDate(g.until);
+    const state = !until ? 'Forever' : until.getTime() < now ? `Ended ${until.toLocaleDateString()}` : until.toLocaleDateString();
+    return `<tr><td>${vipLabel(g.uid, ctx)}</td><td>${esc(state)}</td><td>${esc(g.note ?? '')}</td>
+      <td><button class="btn" type="button" data-vip-remove="${esc(g.uid)}">Remove</button></td></tr>`;
+  }).join('')}</tbody></table>`;
+  for (const b of $('vipList').querySelectorAll('[data-vip-remove]')) {
+    b.addEventListener('click', () => removeVip(ctx, b.dataset.vipRemove, b));
+  }
+}
+
+function renderVipMatches(ctx) {
+  const q = $('vipFind').value.trim().toLowerCase();
+  if (!q) { $('vipMatches').innerHTML = ''; return; }
+  const hits = ctx.players.filter((p) => {
+    const hay = `${p.nickname} ${p.nickname}#${p.tag} ${p.uid}`.toLowerCase();
+    return hay.includes(q);
+  }).slice(0, 20);
+  if (!hits.length) {
+    $('vipMatches').innerHTML = `<p class="muted">No loaded player matches. ${ctx.players.length ? '' : 'Load players first.'}</p>`;
+    return;
+  }
+  const gifted = new Set((ctx.vip ?? []).filter((g) => g.active).map((g) => g.uid));
+  $('vipMatches').innerHTML = `<table><thead><tr><th>Player</th><th>Platform</th><th class="num">Levels</th><th>Last active</th><th></th></tr></thead><tbody>${hits.map((p) => `
+    <tr><td>${p.nickname ? `${esc(p.nickname)}<span class="muted">#${esc(p.tag)}</span>` : '<span class="muted">No name yet</span>'}<br><span class="muted" style="font-size:11px">${esc(p.uid)}</span></td>
+      <td>${esc(p.platform)}</td><td class="num">${fmt(p.totalDone)}</td><td>${p.lastActive ? esc(ago(p.lastActive)) : ''}</td>
+      <td><button class="btn primary" type="button" data-vip-give="${esc(p.uid)}">${gifted.has(p.uid) ? 'Update gift' : 'Give VIP'}</button></td></tr>`).join('')}</tbody></table>`;
+  for (const b of $('vipMatches').querySelectorAll('[data-vip-give]')) {
+    b.addEventListener('click', () => giveVip(ctx, b.dataset.vipGive, b));
+  }
+}
+
+async function giveVip(ctx, uid, btn) {
+  const { F, db } = ctx;
+  const days = Number($('vipFor').value) || 0;
+  const data = { active: true, note: $('vipNote').value.trim().slice(0, 60), grantedAt: F.serverTimestamp() };
+  if (days > 0) data.until = F.Timestamp.fromDate(new Date(Date.now() + days * DAY));
+  btn.disabled = true;
+  $('vipErr').textContent = '';
+  try {
+    await F.setDoc(F.doc(db, 'vipGrants', uid), data);
+    btn.textContent = 'Done ✓';
+    await loadVip(ctx);
+  } catch (e) { setErr('vipErr', e); btn.disabled = false; }
+}
+
+async function removeVip(ctx, uid, btn) {
+  const { F, db } = ctx;
+  if (!confirm('Remove this VIP gift? It ends the next time they open the game.')) return;
+  btn.disabled = true;
+  try {
+    await F.deleteDoc(F.doc(db, 'vipGrants', uid));
+    await loadVip(ctx);
+  } catch (e) { setErr('vipErr', e); btn.disabled = false; }
+}
+
+function filteredPlayers(ctx) {
+  const q = $('pSearch').value.trim().toLowerCase();
+  const prov = $('pProvider').value;
+  const plat = $('pPlatform').value;
+  const col = COLS.find((c) => c.k === table.sort) ?? COLS[0];
+  return ctx.players.filter((p) => {
+    if (prov === 'named' && !p.nickname) return false;
+    if (prov === 'unnamed' && p.nickname) return false;
+    if (plat && p.platform !== plat) return false;
+    if (q) {
+      const hay = `${p.nickname} ${p.nickname && p.tag ? `${p.nickname}#${p.tag}` : ''} ${p.tag} ${p.uid} ${p.appVersion} ${p.provider} ${p.platform} ${p.nickname ? '' : 'guest'}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    const x = col.v(a), y = col.v(b);
+    const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'ar');
+    return r * table.dir;
+  });
+}
+
+function renderPlayersTable(ctx) {
+  const rows = filteredPlayers(ctx);
+  const pages = Math.max(1, Math.ceil(rows.length / table.size));
+  table.page = Math.min(table.page, pages - 1);
+  const slice = rows.slice(table.page * table.size, (table.page + 1) * table.size);
+  const head = COLS.map((c) => `<th class="sort${c.num ? ' num' : ''}" data-k="${c.k}">${esc(c.h)}${table.sort === c.k ? ` <span class="arrow">${table.dir < 0 ? '▼' : '▲'}</span>` : ''}</th>`).join('');
+  const body = slice.map((p) => `<tr>${COLS.map((c) => `<td${c.num ? ' class="num"' : ''}>${c.cell ? c.cell(p) : (c.num ? fmt(c.v(p)) : esc(c.v(p)))}</td>`).join('')}</tr>`).join('');
+  $('playersTable').innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${COLS.length}" class="muted">No players match.</td></tr>`}</tbody></table>`;
+  $('playersTable').querySelectorAll('th.sort').forEach((th) => {
+    th.onclick = () => {
+      const k = th.dataset.k;
+      if (table.sort === k) table.dir = -table.dir; else { table.sort = k; table.dir = COLS.find((c) => c.k === k).num || k === 'lastActive' || k === 'created' ? -1 : 1; }
+      renderPlayersTable(ctx);
+    };
+  });
+  $('playersSub').textContent = `${fmt(rows.length)} of ${fmt(ctx.players.length)} loaded players. Click a column header to sort it.`;
+  $('pager').innerHTML = pages > 1
+    ? `<button class="btn" id="pgPrev" type="button" ${table.page === 0 ? 'disabled' : ''}>‹ Prev</button>
+       <span>Page ${table.page + 1} of ${pages}</span>
+       <button class="btn" id="pgNext" type="button" ${table.page >= pages - 1 ? 'disabled' : ''}>Next ›</button>` : '';
+  if (pages > 1) {
+    $('pgPrev').onclick = () => { table.page--; renderPlayersTable(ctx); };
+    $('pgNext').onclick = () => { table.page++; renderPlayersTable(ctx); };
+  }
+}
+
+function csvCell(v) {
+  let s = v == null ? '' : String(v);
+  // Stop spreadsheet formula injection from user-chosen nicknames.
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function exportCsv(ctx) {
+  const rows = filteredPlayers(ctx);
+  const header = ['uid', 'nickname', 'tag', 'handle', 'provider', 'platform', 'appVersion', 'lang', 'wheel_done', 'wheel_highest', 'wheel_current',
+    'crossword_done', 'crossword_highest', 'crossword_current', 'dailyDone', 'totalDone', 'coins', 'noAds', 'lastActiveAt', 'createdAt'];
+  const lines = [header.join(',')];
+  for (const p of rows) {
+    lines.push([p.uid, p.nickname || '', p.tag, p.nickname && p.tag ? `${p.nickname}#${p.tag}` : '', p.provider, p.platform, p.appVersion, p.lang,
+      p.wheel.done, p.wheel.highest, p.wheel.current, p.crossword.done, p.crossword.highest, p.crossword.current,
+      p.dailyDone, p.totalDone, p.coins, p.noAds, p.lastActive ? p.lastActive.toISOString() : '', p.created ? p.created.toISOString() : '',
+    ].map(csvCell).join(','));
+  }
+  // BOM so Excel opens Arabic nicknames as UTF-8.
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `kalimat-players-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+</script>
+</body>
+</html>
